@@ -97,14 +97,13 @@ All of Google's structured data on the page is valid.
 
 **Live business data**
 - A live "Open now / Closed now" badge calculated in Indian time.
-- **Live from Google** (`api/place.js`, a Vercel Function using the official Places API, cached 12 hours to stay in the free tier): rating, review count, newest reviews, opening hours including holiday changes, a warning if Google shows the shop as closed, and the listing's photos. The saved details are used until the API key is set.
 - Reviews scroll sideways (swipe or arrows) and appear in a new order on every visit.
 - The real Google rating, real Google reviews and a "Read all reviews" link.
 - An announcement banner that mirrors the newest Google Business post.
 
 ## Testing
 
-**40 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
+**35 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
 
 | Area | What's checked |
 |---|---|

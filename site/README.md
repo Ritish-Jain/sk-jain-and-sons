@@ -67,28 +67,3 @@ After any change, run the automatic tests (they open the site in Chrome on a des
 ```bash
 npm run test:e2e
 ```
-
-## Live Google details (reviews, rating, hours, photos)
-
-`api/place.js` fetches the shop's rating, review count, latest reviews, opening hours
-(including holiday changes made on Google), open/closed status and listing photos from
-Google's official Places API. The answer is cached for 12 hours, so usage stays inside
-Google's free monthly allowance. Until a key is set, the site shows the details saved in
-`src/business.ts`.
-
-One-time setup:
-
-1. Go to https://console.cloud.google.com, create a project (e.g. "sk-jain-website").
-2. Add a billing account. Google requires a card even though this usage is free.
-   Then, under **Billing → Budgets & alerts**, create a ₹100 budget so you're emailed if anything is ever charged.
-3. **APIs & Services → Library**: enable **Places API (New)**.
-4. **APIs & Services → Credentials → Create credentials → API key**. Click the key and
-   under **API restrictions** choose **Restrict key → Places API (New)**. Save.
-5. Add the key to Vercel (from the `site/` folder):
-   ```bash
-   npx vercel env add GOOGLE_PLACES_API_KEY production   # paste the key when asked
-   npx vercel deploy --prod
-   ```
-6. Check https://sk-jain-and-sons.vercel.app/api/place shows `"live":true`.
-
-Optional extra safety: in **APIs & Services → Places API (New) → Quotas**, cap requests per day at 100.

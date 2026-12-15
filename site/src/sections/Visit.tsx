@@ -3,24 +3,8 @@ import { Clock, Mail, MapPin, MessageCircle, Phone, Send, Star } from 'lucide-re
 import { allRanges, business, formatPhone, fullAddress, hoursLabel, mapEmbedSrc, telLink, whatsappLink, whatsappNumber } from '@/business'
 import { CallButton, DirectionsButton, SectionHeading, WhatsAppButton } from './shared'
 import { cn } from '@/lib/utils'
-import { getLivePlace, type Hours } from '@/livePlace'
 
-/** Opening hours: saved ones first, then Google's live hours (incl. holiday changes) once loaded. */
-function useLiveHours() {
-  const [live, setLive] = useState<{ hours: Hours; status: string } | null>(null)
-  useEffect(() => {
-    let on = true
-    getLivePlace().then((d) => {
-      const hours = d?.currentHours ?? d?.hours
-      if (on && d && hours) setLive({ hours, status: d.status })
-      else if (on && d) setLive({ hours: business.hours, status: d.status })
-    })
-    return () => { on = false }
-  }, [])
-  return { hours: live?.hours ?? business.hours, status: live?.status ?? 'OPERATIONAL' }
-}
-
-function useShopStatus(hours: Hours) {
+function useShopStatus() {
   const [state, setState] = useState<{ open: boolean; today: string } | null>(null)
   useEffect(() => {
     const tick = () => {
@@ -28,13 +12,13 @@ function useShopStatus(hours: Hours) {
       const get = (t: string) => parts.find((p) => p.type === t)?.value ?? ''
       const today = get('weekday')
       const now = `${get('hour')}:${get('minute')}`
-      const h = hours.find((d) => d.day === today)
+      const h = business.hours.find((d) => d.day === today)
       setState({ today, open: !!(h?.open && h.close && now >= h.open && now < h.close) })
     }
     tick()
     const id = setInterval(tick, 60_000)
     return () => clearInterval(id)
-  }, [hours])
+  }, [])
   return state
 }
 
@@ -84,10 +68,7 @@ function EnquiryForm() {
 }
 
 export default function Visit() {
-  const { hours, status: googleStatus } = useLiveHours()
-  const closedOnGoogle = googleStatus === 'CLOSED_TEMPORARILY' || googleStatus === 'CLOSED_PERMANENTLY'
-  const shop = useShopStatus(hours)
-  const status = shop && closedOnGoogle ? { ...shop, open: false } : shop
+  const status = useShopStatus()
   return (
     <section id="visit" className="py-20 md:py-28" aria-labelledby="visit-title">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
@@ -129,14 +110,9 @@ export default function Visit() {
                   </span>
                 )}
               </div>
-              {closedOnGoogle && (
-                <p className="mt-3 rounded-xl bg-maroon/10 px-4 py-3 text-sm font-semibold text-maroon">
-                  Google shows the shop as {googleStatus === 'CLOSED_TEMPORARILY' ? 'temporarily closed' : 'closed'}. Please call or WhatsApp before visiting.
-                </p>
-              )}
               <table className="mt-3 w-full text-sm">
                 <tbody>
-                  {hours.map((h) => (
+                  {business.hours.map((h) => (
                     <tr key={h.day} className={cn('border-b border-border/60 last:border-0', status?.today === h.day && 'font-semibold text-maroon')}>
                       <th scope="row" className="py-2 text-left font-normal">{h.day}</th>
                       <td className="py-2 text-right">{hoursLabel(h)}</td>

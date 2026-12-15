@@ -3,7 +3,6 @@ import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { business } from '@/business'
 import { SectionHeading } from './shared'
 import ReviewHelper from './ReviewHelper'
-import { getLivePlace } from '@/livePlace'
 
 function Stars({ className = 'size-4', count = 5 }: { className?: string; count?: number }) {
   return (
@@ -24,25 +23,11 @@ function shuffle<T>(items: T[]) {
   return a
 }
 
-/**
- * Starts with the reviews saved in business.ts (also what the pre-rendered HTML shows),
- * then loads the latest ones live from Google via /api/place and shuffles them,
- * so new reviews appear on their own and every visit shows a different order.
- */
+/** Shuffled after the page loads, so every visit shows the reviews in a new order. */
 function useReviews() {
-  const [state, setState] = useState({ rating: business.rating.value, count: business.rating.count, reviews: business.reviews as Review[] })
-  useEffect(() => {
-    let live = true
-    setState((s) => ({ ...s, reviews: shuffle(s.reviews) }))
-    getLivePlace().then((d) => {
-        if (!live || !d?.reviews?.length) return
-        const seen = new Set(d.reviews.map((r) => r.author.toLowerCase()))
-        const merged = [...d.reviews, ...business.reviews.filter((r) => !seen.has(r.author.toLowerCase()))]
-        setState({ rating: d.rating ?? business.rating.value, count: d.count ?? business.rating.count, reviews: shuffle(merged) })
-      })
-    return () => { live = false }
-  }, [])
-  return state
+  const [reviews, setReviews] = useState<Review[]>(business.reviews)
+  useEffect(() => setReviews(shuffle(business.reviews)), [])
+  return { rating: business.rating.value, count: business.rating.count, reviews }
 }
 
 export default function Reviews() {
