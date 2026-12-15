@@ -58,3 +58,12 @@ npm run dev      # opens at http://localhost:5173
 3. Check the structured data at https://search.google.com/test/rich-results
 4. Keep posting on Google Business (new stock, offers) and update `announcement` to match.
 5. Ask happy customers for reviews. The "Write a review" button on the site links straight to the Google review form.
+6. List the shop on **Bing Places** (https://www.bingplaces.com — Bing's map listings, also used by ChatGPT and Copilot) and **Apple Business Connect** (https://businessconnect.apple.com — for iPhone Maps), with exactly the same name, address and phone as on Google.
+
+## Checking everything still works
+
+After any change, run the automatic tests (they open the site in Chrome on a desktop and a phone size and check the buttons, the form, the hours badge, SEO and accessibility):
+
+```bash
+npm run test:e2e
+```

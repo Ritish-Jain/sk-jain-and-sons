@@ -17,6 +17,7 @@ in Katra Ahluwalia, about 300 m from the Golden Temple, Amritsar.
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss&logoColor=white)
 ![Deployed on Vercel](https://img.shields.io/badge/Vercel-deployed-000?logo=vercel&logoColor=white)
+[![End-to-end tests](https://github.com/Ritish-Jain/sk-jain-and-sons/actions/workflows/e2e.yml/badge.svg)](https://github.com/Ritish-Jain/sk-jain-and-sons/actions/workflows/e2e.yml)
 
 <img src="docs/screenshots/desktop-hero.png" alt="Desktop home page: 'Amritsari ethnic wear, straight from the maker' with WhatsApp, call and directions buttons" width="100%" />
 
@@ -97,6 +98,31 @@ All of Google's structured data on the page is valid.
 - The real Google rating, real Google reviews, and "Read all reviews" and "Write a review" links.
 - An announcement banner that mirrors the newest Google Business post.
 
+## Testing
+
+**28 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
+
+| Area | What's checked |
+|---|---|
+| Enquiries | Every Call link rings the shop and every WhatsApp link opens the right chat with a pre-filled message. The enquiry form builds the complete message, needs a real name, and rejects blank names. |
+| Live data | The "Open now" badge at 3:00, 5:30, 14:00, 23:29 and 23:30 IST, including for a visitor whose phone is in another time zone (using a simulated clock). |
+| Rendering | No console errors or hydration mismatches, including on a simulated visit a year after the build. The content is present with JavaScript turned off. |
+| Accessibility | [axe-core](https://github.com/dequelabs/axe-core) finds no WCAG 2.2 AA violations, the skip link comes first in keyboard order, and the phone menu closes with Escape. |
+| Phone layout | Nothing scrolls sideways, the contact bar has Call, WhatsApp and Directions, the menu opens, navigates and closes, and tap targets are at least 44 px. |
+| SEO | Meta tags, canonical URL, location tags, valid structured data that matches the Google listing (and every FAQ is visible), robots.txt, sitemap, share image and icons. |
+| Links | Every in-page link has a matching section, ids are unique, and new-tab links use `rel="noopener"`. |
+
+```bash
+cd site
+npm run test:e2e   # builds, then runs all tests (uses your installed Google Chrome)
+```
+
+**Bugs the tests caught (all fixed):** the enquiry form accepted a name made only of spaces; the phone menu ignored the Escape key; the "Ask on WhatsApp" links were 40 px tall, under the 44 px tap size; the logo links' screen-reader label didn't match their visible text (WCAG 2.5.3); and the footer's year would have caused a React hydration error on every visit from 1 January 2027.
+
+## Claude Code skills
+
+[`.claude/skills/`](.claude/skills) contains seven reviewed, third-party skills (frontend, UI/UX, accessibility, SEO, local SEO and Playwright testing), each with its original license. They help future AI-assisted work on this project follow the same standards. See [`.claude/skills/README.md`](.claude/skills/README.md).
+
 ## How it works
 
 ```
@@ -110,6 +136,7 @@ site/
 │   ├── entry-server.tsx   ← server render entry used at build time
 │   └── main.tsx           ← hydrates the pre-rendered HTML
 ├── scripts/prerender.mjs  ← injects HTML, JSON-LD, keywords, canonical URL; writes sitemap/robots
+├── e2e/                   ← Playwright end-to-end tests (desktop + phone)
 └── public/                ← favicon, app icons, share image, web manifest
 ```
 
@@ -126,6 +153,7 @@ site/
 | Animation | React Bits components (Motion, GSAP) |
 | Icons | Lucide |
 | Rendering | Build-time pre-rendering with `react-dom/server`, then client hydration |
+| Testing | Playwright, axe-core, GitHub Actions |
 | Hosting | Vercel (free tier), with automatic HTTPS and a CDN |
 
 ## Run it locally

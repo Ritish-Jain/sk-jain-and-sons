@@ -24,7 +24,7 @@ function RangeCard({ c }: { c: Range }) {
             ))}
           </ul>
           {link && (
-            <a href={link} target="_blank" rel="noopener" className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-rani hover:underline">
+            <a href={link} target="_blank" rel="noopener" className="mt-auto inline-flex min-h-11 items-center gap-1 pt-3 text-sm font-semibold text-rani hover:underline">
               Ask on WhatsApp <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           )}

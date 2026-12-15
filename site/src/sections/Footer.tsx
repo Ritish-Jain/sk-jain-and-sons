@@ -1,7 +1,19 @@
+import { useEffect, useState } from 'react'
 import { allRanges, business, formatPhone, fullAddress, hoursSummary, whatsappLink, whatsappNumber } from '@/business'
 import { Logo } from './shared'
 
+declare const __BUILD_YEAR__: number
+const BUILD_YEAR = __BUILD_YEAR__
+
+/** Same value on server and first client render (no hydration mismatch), then the real current year. */
+function useYear() {
+  const [year, setYear] = useState(BUILD_YEAR)
+  useEffect(() => setYear(new Date().getFullYear()), [])
+  return year
+}
+
 export default function Footer() {
+  const year = useYear()
   const labels: Record<string, string> = { instagram: 'Instagram', instagramLaces: 'Instagram (laces)', facebook: 'Facebook', youtube: 'YouTube' }
   const social = Object.entries(business.social).filter(([, v]) => v)
   return (
@@ -34,7 +46,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="mx-auto mt-12 max-w-6xl border-t border-cream/10 px-4 pt-6 text-xs text-cream/65 md:px-6">
-        © {new Date().getFullYear()} {business.name}, Amritsar. Punjabi suits, phulkari, kurtis, dupattas, laces, zari &amp; embroidery material — manufacturer and wholesaler.
+        © {year} {business.name}, Amritsar. Punjabi suits, phulkari, kurtis, dupattas, laces, zari &amp; embroidery material — manufacturer and wholesaler.
       </p>
     </footer>
   )

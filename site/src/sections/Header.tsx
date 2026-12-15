@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { Logo, WhatsAppButton, CallButton } from './shared'
 import { cn } from '@/lib/utils'
@@ -14,6 +14,7 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -24,6 +25,18 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
   }, [open])
 
   return (
@@ -40,6 +53,7 @@ export default function Header() {
           <WhatsAppButton label="WhatsApp" className="px-4 py-2.5" />
         </div>
         <button
+          ref={toggleRef}
           type="button"
           className="grid size-11 place-items-center rounded-full text-maroon lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}

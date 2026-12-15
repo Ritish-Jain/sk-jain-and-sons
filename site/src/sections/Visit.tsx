@@ -31,7 +31,10 @@ function EnquiryForm() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const msg = `Hello S K Jain & Sons,\nName: ${name}\nEnquiry: ${type}\nInterested in: ${interest}${note ? `\nDetails: ${note}` : ''}`
+    const who = name.trim()
+    const details = note.trim()
+    if (!who) return
+    const msg = `Hello S K Jain & Sons,\nName: ${who}\nEnquiry: ${type}\nInterested in: ${interest}${details ? `\nDetails: ${details}` : ''}`
     window.open(whatsappLink(msg), '_blank', 'noopener')
   }
   const field = 'mt-1 w-full rounded-xl border border-border bg-cream/50 px-4 py-3 text-base outline-none focus:border-gold focus:ring-2 focus:ring-gold/30'
@@ -41,7 +44,7 @@ function EnquiryForm() {
       <p className="mt-1 text-sm text-muted-foreground">Fill this in and it opens WhatsApp with your message ready to send.</p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium sm:col-span-2">Your name
-          <input required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={field} />
+          <input required pattern=".*\S.*" title="Please enter your name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={field} />
         </label>
         <label className="text-sm font-medium">I am looking for
           <select value={interest} onChange={(e) => setInterest(e.target.value)} className={field}>
