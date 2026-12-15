@@ -1,15 +1,15 @@
 import ScrollVelocity from '@/components/ScrollVelocity'
 
-/** Bazaar banner: moves with the visitor's scroll, not on its own. */
 export default function Marquee() {
   return (
-    <div className="bg-madder py-3 text-pat" aria-hidden="true">
+    <div className="border-y border-gold/30 bg-maroon py-4 text-cream" aria-hidden="true">
       <ScrollVelocity
-        texts={['Punjabi Suits ◆ Phulkari ◆ Woollen Suits ◆ Kurtis ◆ Dupattas ◆ Laces ◆ Zari ◆ Embroidery Threads ◆ Tilla ◆ ']}
-        velocity={30}
+        texts={['Punjabi Suits ✦ Phulkari ✦ Kurtis ✦ Palazzo Sets ✦ Dupattas ✦ Laces ✦ Zari Threads ✦ Embroidery Threads ✦ Beads & Tilla ✦ ']}
+        velocity={40}
         numCopies={4}
-        fontSize="clamp(1.4rem, 3vw, 2.1rem)"
-        className="font-display"
+        fontSize="clamp(1.25rem, 3vw, 2rem)"
+        fontWeight={500}
+        className="font-display italic"
       />
     </div>
   )

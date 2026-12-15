@@ -19,7 +19,7 @@ in Katra Ahluwalia, about 300 m from the Golden Temple, Amritsar.
 ![Deployed on Vercel](https://img.shields.io/badge/Vercel-deployed-000?logo=vercel&logoColor=white)
 [![End-to-end tests](https://github.com/Ritish-Jain/sk-jain-and-sons/actions/workflows/e2e.yml/badge.svg)](https://github.com/Ritish-Jain/sk-jain-and-sons/actions/workflows/e2e.yml)
 
-<img src="docs/screenshots/desktop-hero.png" alt="Desktop home page: the shop name painted on a marigold signboard with the call and WhatsApp numbers, and an 'open every day' stamp" width="100%" />
+<img src="docs/screenshots/desktop-hero.png" alt="Desktop home page: 'Amritsari ethnic wear, straight from the maker' with WhatsApp, call and directions buttons" width="100%" />
 
 </div>
 
@@ -44,7 +44,7 @@ Lighthouse scores for the live site (Google Lighthouse, December 2026):
 | **Mobile** | 100 | 100 | 100 | 100 |
 | **Desktop** | 100 | 100 | 100 | 100 |
 
-Measured on the live site: the main content appears in **0.9 s** on a phone and **0.3 s** on desktop, with **0 ms** blocking time and no layout shift.
+Measured on the live site: the main content appears in **1.3 s** on a phone and **0.3 s** on desktop, with **0 ms** blocking time and no layout shift.
 All of Google's structured data on the page is valid.
 
 ## Screenshots
@@ -52,7 +52,7 @@ All of Google's structured data on the page is valid.
 <table>
   <tr>
     <td width="33%"><img src="docs/screenshots/mobile-hero.png" alt="Phone view of the home page with the bottom Call / WhatsApp / Directions bar" /></td>
-    <td width="33%"><img src="docs/screenshots/mobile-collections.png" alt="Phone view of the product list with phulkari stitch swatches" /></td>
+    <td width="33%"><img src="docs/screenshots/mobile-collections.png" alt="Phone view of the collections section" /></td>
     <td width="33%"><img src="docs/screenshots/mobile-visit.png" alt="Phone view of the visit section with hours and contact buttons" /></td>
   </tr>
   <tr>
@@ -64,11 +64,9 @@ All of Google's structured data on the page is valid.
 
 | Collections | Wholesale |
 |---|---|
-| ![Product list with a phulkari stitch swatch and the Punjabi name for each range](docs/screenshots/desktop-collections.png) | ![Wholesale section with a four-step ordering process](docs/screenshots/desktop-wholesale.png) |
+| ![Collections grid with Punjabi names on each card](docs/screenshots/desktop-collections.png) | ![Wholesale section with stats and a four-step ordering process](docs/screenshots/desktop-wholesale.png) |
 | **Google reviews** | **Visit us** |
 | ![Three real Google reviews with a 5.0 rating](docs/screenshots/desktop-reviews.png) | ![Address, hours, attributes and an embedded Google Map pinned to the shop](docs/screenshots/desktop-visit.png) |
-| **Review helper** | |
-| ![Review helper: tick what you bought and what stood out, edit the draft, then copy it and open Google](docs/screenshots/desktop-review-helper.png) | |
 
 ## Features
 
@@ -78,24 +76,18 @@ All of Google's structured data on the page is valid.
 - Each product card has an "Ask on WhatsApp" link that names that range in the message.
 - A wholesale section with a clear four-step ordering process for shopkeepers and boutiques.
 
-**Google review helper**
-- Customers tick what they bought and what stood out. The site starts a sentence from only those choices, and the customer can rewrite it in any language.
-- One button copies the text and opens the shop's Google "write a review" form, where the customer chooses the stars and posts from their own account.
-- It never invents reviews, never posts on anyone's behalf, and never asks for a rating first, so it can't filter out unhappy customers. Google's review policy forbids fake reviews and review gating, and this stays inside it.
-
 **Local SEO**
 - **Pre-rendered HTML**: the React app is rendered to static HTML at build time and then hydrated, so Google and WhatsApp/Facebook link previews see all the content without running JavaScript.
 - **Google structured data** (schema.org): `ClothingStore` with address, coordinates, opening hours, phone numbers, product catalogue and links to the Maps and Instagram profiles; `FAQPage` with nine questions; `WebSite` with the name variants people search for.
 - Title, description, Open Graph and Twitter tags, a canonical URL, location meta tags, and a 1200×630 share image.
 - About 60 target search phrases in English, Hindi and Punjabi, kept in one list in the code.
-- An auto-generated `sitemap.xml`, `robots.txt` and `llms.txt` (a plain summary for AI assistants that answer "where can I buy phulkari in Amritsar?").
+- An auto-generated `sitemap.xml` and `robots.txt`.
 - Name, address and phone are identical to the Google Business Profile, as local ranking needs.
 
 **Design**
-- The idea: **an Amritsar bazaar signboard on phulkari cloth**. The hero is a painted marigold shop sign with the phone numbers on it, like the boards in Katra Ahluwalia.
-- Colours come from phulkari itself: madder (the khaddar base cloth), pat gold (the silk floss), rani pink and tota green. Each product has a swatch in darn-stitch texture, and sections are divided by a running stitch, all drawn in CSS with no image downloads.
-- Rozha One (display), Mukta (body) and Baloo Paaji 2 (Punjabi: ਜੀ ਆਇਆਂ ਨੂੰ, ਫੁਲਕਾਰੀ…) are self-hosted, with no Google Fonts requests.
-- Motion is kept to a few [React Bits](https://reactbits.dev) pieces: BlurText for the shop name, a CircularText "open every day" stamp and a ScrollVelocity banner. All of them respect the system "reduce motion" setting.
+- A brand palette taken from phulkari embroidery: maroon, marigold gold and rani pink on a warm cream background. The diamond motif is drawn with pure CSS and SVG, with no image downloads.
+- Fraunces (display serif) and Geist (body) fonts are self-hosted, with no Google Fonts requests. Noto Sans Gurmukhi is used for the Punjabi text (ਜੀ ਆਇਆਂ ਨੂੰ, ਫੁਲਕਾਰੀ…).
+- Animations use [React Bits](https://reactbits.dev): BlurText, ShinyText, CircularText, ScrollVelocity, SpotlightCard, CountUp and FadeContent. All of them respect the system "reduce motion" setting.
 
 **Accessibility and mobile**
 - WCAG AA colour contrast, a skip link, labelled landmarks, keyboard-friendly FAQ accordions (`<details>`), and tap targets of at least 44 px.
@@ -103,12 +95,12 @@ All of Google's structured data on the page is valid.
 
 **Live business data**
 - A live "Open now / Closed now" badge calculated in Indian time.
-- The real Google rating, real Google reviews and a "Read them all" link.
+- The real Google rating, real Google reviews, and "Read all reviews" and "Write a review" links.
 - An announcement banner that mirrors the newest Google Business post.
 
 ## Testing
 
-**32 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
+**28 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
 
 | Area | What's checked |
 |---|---|
@@ -117,8 +109,7 @@ All of Google's structured data on the page is valid.
 | Rendering | No console errors or hydration mismatches, including on a simulated visit a year after the build. The content is present with JavaScript turned off. |
 | Accessibility | [axe-core](https://github.com/dequelabs/axe-core) finds no WCAG 2.2 AA violations, the skip link comes first in keyboard order, and the phone menu closes with Escape. |
 | Phone layout | Nothing scrolls sideways, the contact bar has Call, WhatsApp and Directions, the menu opens, navigates and closes, and tap targets are at least 44 px. |
-| SEO | Meta tags, canonical URL, location tags, valid structured data that matches the Google listing (and every FAQ is visible), robots.txt, sitemap, llms.txt, share image and icons. |
-| Review helper | The draft is built only from the ticked choices, unticking removes a choice, the customer's edited text is what gets copied, Google's review form opens, and there is no star picker on the site. |
+| SEO | Meta tags, canonical URL, location tags, valid structured data that matches the Google listing (and every FAQ is visible), robots.txt, sitemap, share image and icons. |
 | Links | Every in-page link has a matching section, ids are unique, and new-tab links use `rel="noopener"`. |
 
 ```bash
@@ -127,7 +118,7 @@ npm run test:e2e   # builds, then runs all tests (uses your installed Google Chr
 BASE_URL=https://sk-jain-and-sons.vercel.app npx playwright test   # same tests against the live site
 ```
 
-**Bugs the tests caught (all fixed):** the enquiry form accepted a name made only of spaces; the phone menu ignored the Escape key; the "Ask on WhatsApp" links were 40 px tall, under the 44 px tap size; the logo links' screen-reader label didn't match their visible text (WCAG 2.5.3); the footer's year would have caused a React hydration error on every visit from 1 January 2027; and, after the redesign, the phone numbers on the signboard were 36 px tall tap targets.
+**Bugs the tests caught (all fixed):** the enquiry form accepted a name made only of spaces; the phone menu ignored the Escape key; the "Ask on WhatsApp" links were 40 px tall, under the 44 px tap size; the logo links' screen-reader label didn't match their visible text (WCAG 2.5.3); and the footer's year would have caused a React hydration error on every visit from 1 January 2027.
 
 ## Claude Code skills
 
@@ -141,7 +132,7 @@ site/
 │   ├── business.ts        ← every business fact: name, phones, hours, ranges, FAQs, reviews,
 │   │                        SEO keywords, plus the schema.org generator
 │   ├── sections/          ← Header, Hero, Marquee, Collections, Wholesale, About, Gallery,
-│   │                        Reviews + ReviewHelper, Faq, Visit (map + enquiry form), Footer, MobileBar
+│   │                        Reviews, Faq, Visit (map + enquiry form), Footer, MobileBar
 │   ├── components/        ← React Bits animation components (copied in, editable)
 │   ├── entry-server.tsx   ← server render entry used at build time
 │   └── main.tsx           ← hydrates the pre-rendered HTML

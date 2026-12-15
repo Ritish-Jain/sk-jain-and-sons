@@ -1,45 +1,45 @@
-import type { ReactNode } from 'react'
 import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import { directionsLink, telLink, whatsappLink } from '@/business'
 import { cn } from '@/lib/utils'
 
-/** Wordmark: the shop name set like its signboard, with a phulkari diamond. */
 export function Logo({ className, light = false }: { className?: string; light?: boolean }) {
   return (
-    <a href="#top" className={cn('flex items-center gap-2', className)}>
-      <svg viewBox="0 0 20 20" className="size-5 shrink-0" aria-hidden="true">
-        <path d="M10 0 L20 10 L10 20 L0 10 Z" fill="#f2b100" />
-        <path d="M10 5 L15 10 L10 15 L5 10 Z" fill="#c41d63" />
+    <a href="#top" className={cn('flex items-center gap-2.5', className)}>
+      <svg viewBox="0 0 40 40" className="size-9 shrink-0" aria-hidden="true">
+        <path d="M20 1 L39 20 L20 39 L1 20 Z" fill="#7a1f2b" />
+        <path d="M20 6 L34 20 L20 34 L6 20 Z" fill="none" stroke="#e8a33d" strokeWidth="1.5" />
+        <text x="20" y="24.5" textAnchor="middle" fontFamily="Fraunces Variable, Georgia, serif" fontSize="12" fontWeight="700" fill="#fff8ee">SKJ</text>
       </svg>
-      <span className={cn('font-display text-[1.35rem] leading-none', light ? 'text-white' : 'text-madder')}>S K Jain &amp; Sons</span>
+      <span className="leading-none">
+        <span className={cn('block font-display text-lg font-semibold tracking-tight', light ? 'text-cream' : 'text-maroon')}>
+          S K Jain <span className="text-gold">&amp;</span> Sons
+        </span>
+        <span className={cn('block text-[10px] uppercase tracking-[0.22em]', light ? 'text-gold-soft' : 'text-muted-foreground')}>
+          Katra Ahluwalia · Amritsar
+        </span>
+      </span>
     </a>
   )
 }
 
-/** Running-stitch divider */
-export function Stitch({ className }: { className?: string }) {
-  return <div className={cn('stitch text-pat', className)} aria-hidden="true" />
-}
-
-export function SectionHeading({ title, intro, light = false, id, children }: { title: string; intro?: ReactNode; light?: boolean; id?: string; children?: ReactNode }) {
+export function SectionHeading({ eyebrow, title, intro, light = false, id }: { eyebrow: string; title: string; intro?: string; light?: boolean; id?: string }) {
   return (
-    <div className="mb-10 max-w-3xl md:mb-12">
-      <h2 id={id} className={cn('text-balance text-[2.3rem] md:text-6xl', light ? 'text-white' : 'text-madder')}>{title}</h2>
-      <Stitch className={cn('mt-5 w-24', light ? 'text-pat' : 'text-rani')} />
-      {intro && <p className={cn('mt-5 text-pretty text-lg', light ? 'text-white/85' : 'text-muted-foreground')}>{intro}</p>}
-      {children}
+    <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
+      <p className={cn('mb-3 text-xs font-semibold uppercase tracking-[0.25em]', light ? 'text-gold' : 'text-rani')}>{eyebrow}</p>
+      <h2 id={id} className={cn('text-balance text-3xl font-semibold md:text-5xl', light ? 'text-cream' : 'text-maroon-deep')}>{title}</h2>
+      {intro && <p className={cn('mt-4 text-balance text-base md:text-lg', light ? 'text-cream/80' : 'text-muted-foreground')}>{intro}</p>}
     </div>
   )
 }
 
-const base = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 text-base font-semibold transition active:translate-y-px'
+const base = 'inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition active:scale-[0.98] min-h-11'
 
-export function WhatsAppButton({ message, className, label = 'WhatsApp us' }: { message?: string; className?: string; label?: string }) {
+export function WhatsAppButton({ message, className, label = 'Enquire on WhatsApp' }: { message?: string; className?: string; label?: string }) {
   const href = whatsappLink(message)
   if (!href) return null
   return (
-    <a href={href} target="_blank" rel="noopener" className={cn(base, 'bg-whatsapp text-white hover:bg-[#0f6332]', className)}>
-      <MessageCircle className="size-5" aria-hidden="true" /> {label}
+    <a href={href} target="_blank" rel="noopener" className={cn(base, 'bg-whatsapp text-white shadow-lg shadow-whatsapp/25 hover:brightness-110', className)}>
+      <MessageCircle className="size-4" aria-hidden="true" /> {label}
     </a>
   )
 }
@@ -47,16 +47,16 @@ export function WhatsAppButton({ message, className, label = 'WhatsApp us' }: { 
 export function CallButton({ className, label = 'Call the shop' }: { className?: string; label?: string }) {
   if (!telLink) return null
   return (
-    <a href={telLink} className={cn(base, 'bg-madder text-white hover:bg-madder-deep', className)}>
-      <Phone className="size-5" aria-hidden="true" /> {label}
+    <a href={telLink} className={cn(base, 'bg-maroon text-cream hover:bg-maroon-deep', className)}>
+      <Phone className="size-4" aria-hidden="true" /> {label}
     </a>
   )
 }
 
 export function DirectionsButton({ className, label = 'Get directions' }: { className?: string; label?: string }) {
   return (
-    <a href={directionsLink} target="_blank" rel="noopener" className={cn(base, 'border-2 border-madder text-madder hover:bg-madder hover:text-white', className)}>
-      <MapPin className="size-5" aria-hidden="true" /> {label}
+    <a href={directionsLink} target="_blank" rel="noopener" className={cn(base, 'border border-maroon/25 bg-white/70 text-maroon backdrop-blur hover:bg-white', className)}>
+      <MapPin className="size-4" aria-hidden="true" /> {label}
     </a>
   )
 }
