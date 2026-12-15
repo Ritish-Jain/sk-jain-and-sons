@@ -10,8 +10,17 @@ import Reviews from './sections/Reviews'
 import Visit from './sections/Visit'
 import Footer from './sections/Footer'
 import MobileBar from './sections/MobileBar'
+import AutoReview from './AutoReview'
 
-export default function App() {
+export type Page = 'home' | 'auto-review'
+
+/** Which page a URL path shows. */
+export function pageFor(pathname: string): Page {
+  return pathname.replace(/\/+$/, '') === '/auto-review' ? 'auto-review' : 'home'
+}
+
+export default function App({ page = 'home' }: { page?: Page }) {
+  if (page === 'auto-review') return <AutoReview />
   return (
     <>
       <a href="#collections" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>

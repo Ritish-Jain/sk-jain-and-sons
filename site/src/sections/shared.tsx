@@ -2,9 +2,9 @@ import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import { directionsLink, telLink, whatsappLink } from '@/business'
 import { cn } from '@/lib/utils'
 
-export function Logo({ className, light = false }: { className?: string; light?: boolean }) {
+export function Logo({ className, light = false, href = '#top' }: { className?: string; light?: boolean; href?: string }) {
   return (
-    <a href="#top" className={cn('flex items-center gap-2.5', className)}>
+    <a href={href} className={cn('flex items-center gap-2.5', className)}>
       <svg viewBox="0 0 40 40" className="size-9 shrink-0" aria-hidden="true">
         <path d="M20 1 L39 20 L20 39 L1 20 Z" fill="#7a1f2b" />
         <path d="M20 6 L34 20 L20 34 L6 20 Z" fill="none" stroke="#e8a33d" strokeWidth="1.5" />

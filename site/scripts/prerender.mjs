@@ -10,7 +10,8 @@ const ssr = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server
 const { business, structuredData, render, seoKeywords } = ssr
 const site = (process.env.SITE_URL || business.siteUrl).replace(/\/$/, '')
 
-let html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
+let html = template
 const jsonLd = structuredData()
   .map((d) => `<script type="application/ld+json">${JSON.stringify(d).replaceAll(business.siteUrl, site).replace(/</g, '\\u003c')}</script>`)
   .join('\n    ')
@@ -20,6 +21,19 @@ html = html
   .replaceAll('%SITE_URL%', site)
   .replace('%KEYWORDS%', seoKeywords.join(', ').replace(/&/g, '&amp;').replace(/"/g, '&quot;'))
 fs.writeFileSync(path.join(dist, 'index.html'), html)
+
+// /auto-review: the review link the shop sends to customers. Kept out of search results.
+const autoReview = template
+  .replace('<!--app-->', render('auto-review'))
+  .replace('<!--structured-data-->', '')
+  .replace(/<title>[^<]*<\/title>/, `<title>Review ${business.name.replace('&', '&amp;')} on Google</title>`)
+  .replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="Thank you for shopping with us! Your review is ready: edit it if you like, then post it on Google."`)
+  .replace(/<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex, follow"')
+  .replaceAll('"%SITE_URL%/"', `"${site}/auto-review"`)
+  .replaceAll('%SITE_URL%', site)
+  .replace('%KEYWORDS%', '')
+// served at /auto-review (vercel.json cleanUrls; vite preview does the same)
+fs.writeFileSync(path.join(dist, 'auto-review.html'), autoReview)
 
 const today = new Date().toISOString().slice(0, 10)
 fs.writeFileSync(

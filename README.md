@@ -75,7 +75,8 @@ All of Google's structured data on the page is valid.
 - An enquiry form that opens WhatsApp with the customer's name, product and quantity already written. It needs no backend or inbox.
 - Each product card has an "Ask on WhatsApp" link that names that range in the message.
 - A wholesale section with a clear four-step ordering process for shopkeepers and boutiques.
-- A **Google review helper**: customers tap what they bought and what they liked, the site writes a review from those choices (worded differently each time), and one tap copies it and opens the shop's Google review form, where they choose the stars and post from their own account.
+- A **Google review helper** for customers who want to leave a review but don't know what to write. It writes one for them in English, Hinglish or a Punjabi mix (always in English letters), built from what they tap: what they bought and what they liked. They can edit it, then one tap copies it and opens the shop's Google review form, where they choose the stars, paste and post from their own account.
+- **[/auto-review](https://sk-jain-and-sons.vercel.app/auto-review)**: a link the shop sends customers on WhatsApp after a sale. It opens with a review already written, ready to edit and post. The page is kept out of search results.
 
 **Local SEO**
 - **Pre-rendered HTML**: the React app is rendered to static HTML at build time and then hydrated, so Google and WhatsApp/Facebook link previews see all the content without running JavaScript.
@@ -101,7 +102,7 @@ All of Google's structured data on the page is valid.
 
 ## Testing
 
-**32 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
+**36 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
 
 | Area | What's checked |
 |---|---|
@@ -111,7 +112,7 @@ All of Google's structured data on the page is valid.
 | Accessibility | [axe-core](https://github.com/dequelabs/axe-core) finds no WCAG 2.2 AA violations, the skip link comes first in keyboard order, and the phone menu closes with Escape. |
 | Phone layout | Nothing scrolls sideways, the contact bar has Call, WhatsApp and Directions, the menu opens, navigates and closes, and tap targets are at least 44 px. |
 | SEO | Meta tags, canonical URL, location tags, valid structured data that matches the Google listing (and every FAQ is visible), robots.txt, sitemap, share image and icons. |
-| Review helper | The review is written only from the customer's choices, quick taps are all kept, the customer's edited text is what gets copied, and Google's review form opens. |
+| Review helper | Reviews follow the customer's choices, a review is written even with nothing tapped, Hinglish and Punjabi mix use only English letters, quick taps are all kept, the edited text is what gets copied, and Google's review form opens. The /auto-review link opens with a review ready and is hidden from search. |
 | Links | Every in-page link has a matching section, ids are unique, and new-tab links use `rel="noopener"`. |
 
 ```bash
