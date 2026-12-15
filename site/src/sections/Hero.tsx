@@ -1,8 +1,8 @@
-import { Clock, MapPin, Factory } from 'lucide-react'
+import { Clock, MapPin, Factory, Sparkles, Star } from 'lucide-react'
 import BlurText from '@/components/BlurText'
 import ShinyText from '@/components/ShinyText'
 import CircularText from '@/components/CircularText'
-import { business, allRanges } from '@/business'
+import { business, allRanges, hoursSummary } from '@/business'
 import { CallButton, DirectionsButton, WhatsAppButton } from './shared'
 
 export default function Hero() {
@@ -13,6 +13,11 @@ export default function Hero() {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 md:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pb-24">
         <div>
+          {business.announcement && (
+            <a href="#woolen-suits" className="mb-4 flex w-fit items-center gap-2 rounded-full bg-maroon px-4 py-1.5 text-xs font-semibold text-cream shadow-md sm:text-sm">
+              <Sparkles className="size-4 text-gold" aria-hidden="true" /> {business.announcement}
+            </a>
+          )}
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/60 px-4 py-1.5 text-sm backdrop-blur">
             <span lang="pa" className="font-pa text-maroon">ਜੀ ਆਇਆਂ ਨੂੰ</span>
             <span className="h-3 w-px bg-gold/50" aria-hidden="true" />
@@ -39,9 +44,13 @@ export default function Hero() {
             <DirectionsButton />
           </div>
 
-          <ul className="mt-10 grid gap-3 text-sm text-ink/80 sm:grid-cols-3">
+          <a href={business.reviewsUrl} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 text-sm text-ink/80 hover:text-maroon">
+            <span className="inline-flex" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="size-4 fill-gold text-gold" />)}</span>
+            <strong className="text-maroon-deep">{business.rating.value.toFixed(1)}</strong> · {business.rating.count} Google reviews
+          </a>
+          <ul className="mt-6 grid gap-3 text-sm text-ink/80 sm:grid-cols-3">
             <li className="flex items-center gap-2"><MapPin className="size-4 text-rani" aria-hidden="true" /> Near Golden Temple</li>
-            <li className="flex items-center gap-2"><Clock className="size-4 text-rani" aria-hidden="true" /> Mon–Sat, 10 AM – 7 PM</li>
+            <li className="flex items-center gap-2"><Clock className="size-4 text-rani" aria-hidden="true" /> {hoursSummary().replace('Open every day, ', 'Daily ')}</li>
             <li className="flex items-center gap-2"><Factory className="size-4 text-rani" aria-hidden="true" /> Direct from manufacturer</li>
           </ul>
         </div>

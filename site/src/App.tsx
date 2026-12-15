@@ -6,6 +6,7 @@ import Wholesale from './sections/Wholesale'
 import About from './sections/About'
 import Gallery from './sections/Gallery'
 import Faq from './sections/Faq'
+import Reviews from './sections/Reviews'
 import Visit from './sections/Visit'
 import Footer from './sections/Footer'
 import MobileBar from './sections/MobileBar'
@@ -22,6 +23,7 @@ export default function App() {
         <Wholesale />
         <About />
         <Gallery />
+        <Reviews />
         <Faq />
         <Visit />
       </main>

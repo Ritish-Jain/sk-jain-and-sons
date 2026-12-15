@@ -1,9 +1,9 @@
-import { allRanges, business, formatPhone, fullAddress, hoursLabel } from '@/business'
+import { allRanges, business, formatPhone, fullAddress, hoursSummary } from '@/business'
 import { Logo } from './shared'
 
 export default function Footer() {
+  const labels: Record<string, string> = { instagram: 'Instagram', instagramLaces: 'Instagram (laces)', facebook: 'Facebook', youtube: 'YouTube' }
   const social = Object.entries(business.social).filter(([, v]) => v)
-  const weekday = business.hours[0]
   return (
     <footer className="bg-maroon-deep pb-28 pt-16 text-cream/80 lg:pb-10">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-3 md:px-6">
@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="text-sm">
           <h2 className="font-sans text-sm font-semibold uppercase tracking-widest text-gold">Shop</h2>
           <p className="mt-4">{fullAddress}</p>
-          <p className="mt-2">Mon–Sat: {hoursLabel(weekday)} · Sun: Closed</p>
+          <p className="mt-2">{hoursSummary()}</p>
           {business.phone && (
             <p className="mt-2">
               <a href={`tel:+${business.phone}`} className="hover:text-cream">{formatPhone(business.phone)}</a>
@@ -28,7 +28,7 @@ export default function Footer() {
             </p>
           )}
           {social.length > 0 && (
-            <p className="mt-4 flex gap-4">{social.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noopener" className="capitalize hover:text-cream">{k}</a>)}</p>
+            <p className="mt-4 flex gap-4">{social.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noopener" className="hover:text-cream">{labels[k] ?? k}</a>)}</p>
           )}
         </div>
       </div>

@@ -85,8 +85,13 @@ export default function Visit() {
                     </span>
                   </p>
                 )}
+                <p className="mt-3 pl-8 text-sm text-muted-foreground">Plus code: {business.plusCode}</p>
                 {business.email && <p className="mt-3 flex gap-3"><Mail className="size-5 shrink-0 text-rani" aria-hidden="true" /><a href={`mailto:${business.email}`} className="hover:underline">{business.email}</a></p>}
               </address>
+
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {business.attributes.map((a) => <li key={a} className="rounded-full bg-sand px-3 py-1 text-xs font-medium text-ink/80">✓ {a}</li>)}
+              </ul>
 
               <div className="mt-6 flex items-center gap-2">
                 <Clock className="size-5 text-rani" aria-hidden="true" />

@@ -38,29 +38,46 @@ export const business = {
     country: 'IN',
   },
 
-  /** TODO: paste the "Share → Link" from your Google Maps listing for exact directions. */
-  mapsUrl: '',
-  /** Used for the embedded map when mapsUrl is not a place link. */
+  /** Google Business Profile identifiers (from the live Google listing). */
+  placeId: 'ChIJr_pgaql8GTkRT5uXYHPrw4Q',
+  mapsCid: '9566748914239380303',
+  plusCode: 'JVCH+Q9 Amritsar, Punjab',
+  googleCategory: 'Designer Clothing Store',
+  mapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJr_pgaql8GTkRT5uXYHPrw4Q',
   mapsQuery: 'S K Jain And Sons, Katra Ahluwalia, Amritsar 143006',
-  /** TODO: your Google review link (Google Business Profile → Ask for reviews). */
-  reviewUrl: '',
+  reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJr_pgaql8GTkRT5uXYHPrw4Q',
+  reviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJr_pgaql8GTkRT5uXYHPrw4Q',
 
-  /** 24h times, IST. Sunday closed. */
+  /** Google rating as shown on the profile (update occasionally). */
+  rating: { value: 5.0, count: 14 },
+  /** Real Google reviews, quoted verbatim with reviewer names as published on Google. */
+  reviews: [
+    { author: 'Gurav Aditi', text: 'This store exceeded my expectations! The variety of clothing is impressive, and everything is of excellent quality. The pricing is fair, and the customer service is exceptional. I will definitely be returning for more shopping.' },
+    { author: 'Deep Mowade', text: 'The collection at this store is fantastic! The clothes are both stylish and durable. What impressed me the most was their excellent customer service. If you’re looking for high-quality clothing at great prices, this is the place to go!' },
+    { author: 'Lovkush Gour', text: 'I’m so happy I discovered this shop! The outfits are trendy and well-made, and the prices are perfect for the quality they offer. The staff was very attentive and helpful throughout my visit. A wonderful experience overall!' },
+  ],
+  /** Latest news (mirrors the newest Google Business post). Leave '' to hide the banner. */
+  announcement: 'Winter woollen suits are now in stock — readymade & unstitched',
+  attributes: ['Women-owned', 'In-store shopping', 'In-store pick-up', 'Delivery'],
+
+  /** 24h times, IST — matches Google Business Profile (open every day). */
   hours: [
-    { day: 'Monday', open: '10:00', close: '19:00' },
-    { day: 'Tuesday', open: '10:00', close: '19:00' },
-    { day: 'Wednesday', open: '10:00', close: '19:00' },
-    { day: 'Thursday', open: '10:00', close: '19:00' },
-    { day: 'Friday', open: '10:00', close: '19:00' },
-    { day: 'Saturday', open: '10:00', close: '19:00' },
-    { day: 'Sunday', open: null, close: null },
+    { day: 'Monday', open: '05:30', close: '23:30' },
+    { day: 'Tuesday', open: '05:30', close: '23:30' },
+    { day: 'Wednesday', open: '05:30', close: '23:30' },
+    { day: 'Thursday', open: '05:30', close: '23:30' },
+    { day: 'Friday', open: '05:30', close: '23:30' },
+    { day: 'Saturday', open: '05:30', close: '23:30' },
+    { day: 'Sunday', open: '05:30', close: '23:30' },
   ] as { day: string; open: string | null; close: string | null }[],
 
   businessTypes: ['Manufacturer', 'Wholesaler', 'Supplier'],
 
   /** Optional social links. Empty ones are hidden. */
   social: {
-    instagram: 'https://www.instagram.com/namah_asr/',
+    instagram: 'https://www.instagram.com/swag_nal_style/',
+    /** Laces & embroidery material account */
+    instagramLaces: 'https://www.instagram.com/namah_asr/',
     facebook: '',
     youtube: '',
   },
@@ -185,11 +202,19 @@ export const faqs = [
   },
   {
     q: 'What are your shop timings?',
-    a: 'Monday to Saturday, 10:00 AM to 7:00 PM. Closed on Sunday.',
+    a: 'We are open every day, including Sunday, from 5:30 AM to 11:30 PM — early for Golden Temple morning visitors and late into the night.',
+  },
+  {
+    q: 'Is there a suit shop near the Golden Temple that is open late?',
+    a: 'Yes — S K Jain & Sons in Katra Ahluwalia is a short walk from the Golden Temple, near Jalebi Wala Chowk, and is open till 11:30 PM every day.',
+  },
+  {
+    q: 'Do you have winter woollen suits?',
+    a: 'Yes. Readymade and unstitched woollen Punjabi suits are in stock now, along with phulkari dupattas and Amritsari suits — retail and wholesale.',
   },
   {
     q: 'Do you sell wholesale?',
-    a: 'Yes. We are manufacturers, wholesalers and suppliers of women’s ethnic wear. Shopkeepers and resellers can send their requirement on WhatsApp or visit the shop.',
+    a: 'Yes — retail and wholesale. We are manufacturers, wholesalers and suppliers of women’s ethnic wear. Shopkeepers, boutiques and resellers can send their requirement on WhatsApp or visit the shop. In-store pick-up and delivery are available.',
   },
   {
     q: 'What do you sell?',
@@ -201,7 +226,7 @@ export const faqs = [
   },
   {
     q: 'What is your phone number?',
-    a: 'Call or WhatsApp +91 98884 85910, or call +91 98883 55910.',
+    a: 'Call or WhatsApp 098884 85910 to check colours and sizes. You can also call 098883 55910.',
   },
   {
     q: 'Can I see the latest designs before visiting?',
@@ -222,11 +247,11 @@ export function whatsappLink(message = `Hello ${business.name}, I'd like to know
 
 export const telLink = business.phone ? `tel:+${business.phone}` : ''
 
-export const directionsLink =
-  business.mapsUrl ||
-  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(business.mapsQuery)}`
+export const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(business.mapsQuery)}${business.placeId ? `&destination_place_id=${business.placeId}` : ''}`
 
-export const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(business.mapsQuery)}&output=embed`
+export const mapEmbedSrc = business.mapsCid
+  ? `https://maps.google.com/maps?cid=${business.mapsCid}&output=embed`
+  : `https://www.google.com/maps?q=${encodeURIComponent(business.mapsQuery)}&output=embed`
 
 export function formatPhone(digits: string) {
   // 919888485123 -> +91 98884 85123
@@ -239,6 +264,14 @@ const to12h = (t: string) => {
   const suffix = h >= 12 ? 'PM' : 'AM'
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${suffix}`
 }
+/** "Open every day, 5:30 AM – 11:30 PM" when all days match */
+export function hoursSummary() {
+  const open = business.hours.filter((h) => h.open)
+  const same = open.every((h) => h.open === open[0]?.open && h.close === open[0]?.close)
+  if (open.length === 7 && same) return `Open every day, ${hoursLabel(open[0])}`
+  return business.hours.map((h) => `${h.day.slice(0, 3)} ${hoursLabel(h)}`).join(' · ')
+}
+
 export const hoursLabel = (h: { open: string | null; close: string | null }) =>
   h.open && h.close ? `${to12h(h.open)} – ${to12h(h.close)}` : 'Closed'
 
@@ -264,6 +297,9 @@ export function structuredData() {
       addressCountry: business.address.country,
     },
     areaServed: ['Amritsar', 'Punjab', 'India'],
+    hasMap: business.mapsUrl,
+    priceRange: '₹',
+    amenityFeature: business.attributes.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -287,7 +323,6 @@ export function structuredData() {
   if (business.phone2)
     store.contactPoint = [business.phone, business.phone2].map((n) => ({ '@type': 'ContactPoint', telephone: `+${n}`, contactType: 'sales', areaServed: 'IN' }))
   if (business.email) store.email = business.email
-  if (business.mapsUrl) store.hasMap = business.mapsUrl
   const sameAs = Object.values(business.social).filter(Boolean)
   if (sameAs.length) store.sameAs = sameAs
 
