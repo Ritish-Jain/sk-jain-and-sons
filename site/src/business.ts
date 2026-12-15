@@ -18,7 +18,7 @@ export const business = {
     'Manufacturer, wholesaler and supplier of Punjabi suits, phulkari suits, kurtis, palazzo sets and dupattas in Katra Ahluwalia, near the Golden Temple, Amritsar.',
 
   /** The live address of the site, no trailing slash. Set once you deploy. */
-  siteUrl: 'https://skjainandsons.vercel.app', // TODO: update after deploy / when you buy a domain
+  siteUrl: 'https://sk-jain-and-sons.vercel.app', // change if you buy a custom domain
 
   /** TODO: full number with country code, digits only, e.g. '919888485123'. The listing only shows +91 98884 85xxx. */
   phone: '',
