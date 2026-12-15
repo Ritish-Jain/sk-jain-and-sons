@@ -69,7 +69,7 @@ export default function Visit() {
   return (
     <section id="visit" className="py-20 md:py-28" aria-labelledby="visit-title">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <SectionHeading id="visit-title" eyebrow="Visit us" title="Find us near the Golden Temple" intro={business.address.landmark + '.'} />
+        <SectionHeading id="visit-title" eyebrow="Visit us" title="Find us near the Golden Temple" intro={`${business.address.landmark} — ${business.landmarks}.`} />
 
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-6">

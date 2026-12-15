@@ -42,8 +42,11 @@ export const business = {
   placeId: 'ChIJr_pgaql8GTkRT5uXYHPrw4Q',
   mapsCid: '9566748914239380303',
   plusCode: 'JVCH+Q9 Amritsar, Punjab',
+  geo: { lat: 31.6219758, lng: 74.878382 },
+  /** Landmarks (distances measured from the Google pin). */
+  landmarks: 'about 300 m from the Golden Temple (Sri Harmandir Sahib) and 200 m from Jallianwala Bagh',
   googleCategory: 'Designer Clothing Store',
-  mapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJr_pgaql8GTkRT5uXYHPrw4Q',
+  mapsUrl: 'https://www.google.com/maps/place/S+K+Jain+And+Sons/@31.6219758,74.878382,17z/data=!4m6!3m5!1s0x39197ca96a60faaf:0x84c3eb7360979b4f!8m2!3d31.6219758!4d74.878382!16s%2Fg%2F11cndjcp8s',
   mapsQuery: 'S K Jain And Sons, Katra Ahluwalia, Amritsar 143006',
   reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJr_pgaql8GTkRT5uXYHPrw4Q',
   reviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJr_pgaql8GTkRT5uXYHPrw4Q',
@@ -164,7 +167,7 @@ export const materials = [
     name: 'Laces & Borders',
     pa: 'ਲੇਸ',
     blurb: 'All types of laces and borders for suits, dupattas and lehengas.',
-    items: ['Fancy laces', 'Borders', 'Gota & zari lace'],
+    items: ['Fancy laces', 'Borders', 'Zari lace'],
     tone: 'from-[#7a1f2b] to-[#c2185b]',
   },
   {
@@ -198,7 +201,7 @@ export const allRanges = [...collections, ...materials]
 export const faqs = [
   {
     q: 'Where is S K Jain & Sons located?',
-    a: `Outside Jain Street, Jalebi Wala Chowk, Katra Ahluwalia, Bazar Bikaneria, Amritsar 143006 — near Kulwant Kulcha Wala, a short walk from the Golden Temple.`,
+    a: `Outside Jain Street, Jalebi Wala Chowk, Katra Ahluwalia, Bazar Bikaneria, Amritsar 143006 — near Kulwant Kulcha Wala, about 300 m from the Golden Temple and 200 m from Jallianwala Bagh.`,
   },
   {
     q: 'What are your shop timings?',
@@ -232,6 +235,31 @@ export const faqs = [
     q: 'Can I see the latest designs before visiting?',
     a: 'Yes — message us on WhatsApp with what you are looking for and we will share current designs.',
   },
+]
+
+/** Search phrases this page targets (used in meta keywords + structured data). */
+export const seoKeywords = [
+  // brand
+  'S K Jain and Sons', 'SK Jain and Sons Amritsar', 'S K Jain & Sons Katra Ahluwalia', 'S.K. Jain & Sons', 'SK Jain suits Amritsar',
+  // location intent
+  'suit shop near Golden Temple', 'Punjabi suit shop near Golden Temple', 'clothes shop near Golden Temple Amritsar',
+  'shopping near Golden Temple', 'shopping near Jallianwala Bagh', 'Katra Ahluwalia suits', 'Katra Ahluwalia market',
+  'Bazar Bikaneria Amritsar', 'Jalebi Wala Chowk Amritsar', 'Amritsar shopping open late', 'shop open till 11:30 PM Amritsar',
+  'Amritsar market open Sunday', 'Golden Temple market shopping',
+  // ethnic wear
+  'Punjabi suits Amritsar', 'Amritsari suits', 'salwar suits Amritsar', 'ladies suits Amritsar',
+  'readymade suits Amritsar', 'unstitched suits Amritsar', 'suit material Amritsar', 'dress material Amritsar',
+  'woollen suits Amritsar', 'woolen Punjabi suits', 'winter suits Amritsar', 'phulkari dupatta Amritsar', 'phulkari suits Amritsar',
+  'phulkari Amritsar', 'kurtis Amritsar', 'kurti wholesale Amritsar', 'palazzo suits Amritsar', 'anarkali suits Amritsar',
+  'designer suits Amritsar', 'wedding suits Amritsar', 'dupatta shop Amritsar', 'designer clothing store Amritsar', 'women clothing store Amritsar',
+  // wholesale
+  'ladies suits wholesale Amritsar', 'suits wholesaler Amritsar', 'Punjabi suit manufacturer Amritsar', 'wholesale suits near Golden Temple',
+  // embroidery material
+  'laces Amritsar', 'lace shop Amritsar', 'zari thread Amritsar', 'embroidery thread wholesale Amritsar', 'phulkari thread',
+  'tilla work material', 'beads for embroidery Amritsar', 'embroidery material Amritsar',
+  // Hindi / Punjabi
+  'पंजाबी सूट अमृतसर', 'फुलकारी दुपट्टा अमृतसर', 'ऊनी सूट अमृतसर', 'लेडीज सूट होलसेल अमृतसर', 'स्वर्ण मंदिर के पास सूट की दुकान',
+  'ਪੰਜਾਬੀ ਸੂਟ ਅੰਮ੍ਰਿਤਸਰ', 'ਫੁਲਕਾਰੀ ਦੁਪੱਟਾ', 'ਦਰਬਾਰ ਸਾਹਿਬ ਨੇੜੇ ਸੂਟ',
 ]
 
 /* ── derived helpers ─────────────────────────────────────────── */
@@ -298,6 +326,10 @@ export function structuredData() {
     },
     areaServed: ['Amritsar', 'Punjab', 'India'],
     hasMap: business.mapsUrl,
+    geo: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
+    currenciesAccepted: 'INR',
+    slogan: business.tagline,
+    keywords: seoKeywords.join(', '),
     priceRange: '₹',
     amenityFeature: business.attributes.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
     openingHoursSpecification: [
@@ -323,7 +355,7 @@ export function structuredData() {
   if (business.phone2)
     store.contactPoint = [business.phone, business.phone2].map((n) => ({ '@type': 'ContactPoint', telephone: `+${n}`, contactType: 'sales', areaServed: 'IN' }))
   if (business.email) store.email = business.email
-  const sameAs = Object.values(business.social).filter(Boolean)
+  const sameAs = [...Object.values(business.social), `https://maps.google.com/?cid=${business.mapsCid}`].filter(Boolean)
   if (sameAs.length) store.sameAs = sameAs
 
   const faq = {
@@ -335,5 +367,13 @@ export function structuredData() {
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   }
-  return [store, faq]
+  const website = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: business.name,
+    alternateName: ['SK Jain and Sons', 'S K Jain And Sons Amritsar', 'S.K. Jain & Sons'],
+    url: business.siteUrl,
+    inLanguage: 'en-IN',
+  }
+  return [store, faq, website]
 }

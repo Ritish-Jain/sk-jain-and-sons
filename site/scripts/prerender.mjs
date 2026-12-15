@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const ssr = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href)
-const { business, structuredData, render } = ssr
+const { business, structuredData, render, seoKeywords } = ssr
 const site = (process.env.SITE_URL || business.siteUrl).replace(/\/$/, '')
 
 let html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -18,6 +18,7 @@ html = html
   .replace('<!--app-->', render())
   .replace('<!--structured-data-->', jsonLd)
   .replaceAll('%SITE_URL%', site)
+  .replace('%KEYWORDS%', seoKeywords.join(', ').replace(/&/g, '&amp;').replace(/"/g, '&quot;'))
 fs.writeFileSync(path.join(dist, 'index.html'), html)
 
 const today = new Date().toISOString().slice(0, 10)
