@@ -115,6 +115,7 @@ All of Google's structured data on the page is valid.
 ```bash
 cd site
 npm run test:e2e   # builds, then runs all tests (uses your installed Google Chrome)
+BASE_URL=https://sk-jain-and-sons.vercel.app npx playwright test   # same tests against the live site
 ```
 
 **Bugs the tests caught (all fixed):** the enquiry form accepted a name made only of spaces; the phone menu ignored the Escape key; the "Ask on WhatsApp" links were 40 px tall, under the 44 px tap size; the logo links' screen-reader label didn't match their visible text (WCAG 2.5.3); and the footer's year would have caused a React hydration error on every visit from 1 January 2027.

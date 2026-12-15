@@ -10,7 +10,8 @@ export const test = base.extend<{ consoleErrors: string[] }>({
     const errors: string[] = []
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
     page.on('pageerror', (e) => errors.push(e.message))
-    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort())
+    const own = new URL(process.env.BASE_URL ?? 'http://localhost').host
+    await page.route((url) => url.host !== own && !url.host.startsWith('localhost'), (route) => route.abort())
     await use(errors)
   },
 })
