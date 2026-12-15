@@ -36,14 +36,14 @@ S K Jain &amp; Sons had a well-reviewed Google Business Profile (★ 5.0) but no
 
 ## Results
 
-Lighthouse scores for the production build (Google Lighthouse, December 2026):
+Lighthouse scores for the live site (Google Lighthouse, December 2026):
 
 | | Performance | Accessibility | Best Practices | SEO |
 |---|:-:|:-:|:-:|:-:|
 | **Mobile** | 100 | 100 | 100 | 100 |
 | **Desktop** | 100 | 100 | 100 | 100 |
 
-Mobile: first and largest paint at **1.1 s**, **0 ms** blocking time and almost no layout shift (CLS 0.002).
+Measured on the live site: the main content appears in **1.3 s** on a phone and **0.3 s** on desktop, with **0 ms** blocking time and no layout shift.
 All of Google's structured data on the page is valid.
 
 ## Screenshots
