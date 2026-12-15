@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource/noto-sans-gurmukhi/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-heading: var(--font-display);
+  --font-pa: 'Noto Sans Gurmukhi', var(--font-sans);
+
+  --color-cream: #fbf6ee;
+  --color-sand: #f3e7d3;
+  --color-maroon: #7a1f2b;
+  --color-maroon-deep: #4a0f18;
+  --color-gold: #e8a33d;
+  --color-gold-soft: #f6d79c;
+  --color-rani: #c2185b;
+  --color-ink: #2a1a14;
+  --color-whatsapp: #1f9d55;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #fbf6ee;
+  --foreground: #2a1a14;
+  --primary: #7a1f2b;
+  --primary-foreground: #fff8ee;
+  --border: #e8d9c2;
+  --ring: #e8a33d;
+  --muted: #f3e7d3;
+  --muted-foreground: #6b5548;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Phulkari-inspired geometric motif (pure CSS/SVG, no image download) */
+.phulkari {
+  background-color: var(--color-maroon);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke-width='2'%3E%3Cpath d='M28 6 L50 28 L28 50 L6 28 Z' stroke='%23e8a33d' stroke-opacity='.55'/%3E%3Cpath d='M28 16 L40 28 L28 40 L16 28 Z' stroke='%23f6d79c' stroke-opacity='.45'/%3E%3Cpath d='M28 23 L33 28 L28 33 L23 28 Z' fill='%23c2185b' fill-opacity='.7' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+.phulkari-soft {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4 L44 24 L24 44 L4 24 Z' fill='none' stroke='%237a1f2b' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+.text-balance { text-wrap: balance; }

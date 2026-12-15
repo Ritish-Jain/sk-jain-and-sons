@@ -1,0 +1,32 @@
+import Header from './sections/Header'
+import Hero from './sections/Hero'
+import Marquee from './sections/Marquee'
+import Collections from './sections/Collections'
+import Wholesale from './sections/Wholesale'
+import About from './sections/About'
+import Gallery from './sections/Gallery'
+import Faq from './sections/Faq'
+import Visit from './sections/Visit'
+import Footer from './sections/Footer'
+import MobileBar from './sections/MobileBar'
+
+export default function App() {
+  return (
+    <>
+      <a href="#collections" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+      <Header />
+      <main>
+        <Hero />
+        <Marquee />
+        <Collections />
+        <Wholesale />
+        <About />
+        <Gallery />
+        <Faq />
+        <Visit />
+      </main>
+      <Footer />
+      <MobileBar />
+    </>
+  )
+}
