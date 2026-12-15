@@ -21,7 +21,8 @@ export default function About() {
           <p className="mt-4 text-lg text-muted-foreground">
             Whether you run a boutique and need steady stock, or you are visiting the Golden Temple and want a suit
             to take home, you will find it here — phulkari suits, Punjabi suits, unstitched woolen suits, palazzo
-            suits and Golden Temple bazaar dress materials.
+            suits and Golden Temple bazaar dress materials. And for boutiques, tailors and embroiderers we stock
+            all types of laces, zari and embroidery threads, beads and tilla.
           </p>
         </div>
         <FadeContent stagger={0.12} className="space-y-4">

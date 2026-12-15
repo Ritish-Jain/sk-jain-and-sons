@@ -13,16 +13,18 @@
 export const business = {
   name: 'S K Jain & Sons',
   legalName: 'S K Jain And Sons',
-  tagline: 'Amritsari ethnic wear, straight from the maker',
+  tagline: 'Amritsari ethnic wear & embroidery material, straight from the maker',
   description:
-    'Manufacturer, wholesaler and supplier of Punjabi suits, phulkari suits, kurtis, palazzo sets and dupattas in Katra Ahluwalia, near the Golden Temple, Amritsar.',
+    'Manufacturer, wholesaler and supplier of Punjabi suits, phulkari, kurtis, palazzo sets and dupattas, plus laces, zari and embroidery threads, beads and tilla — Katra Ahluwalia, near the Golden Temple, Amritsar.',
 
   /** The live address of the site, no trailing slash. Set once you deploy. */
   siteUrl: 'https://sk-jain-and-sons.vercel.app', // change if you buy a custom domain
 
-  /** TODO: full number with country code, digits only, e.g. '919888485123'. The listing only shows +91 98884 85xxx. */
-  phone: '',
-  /** TODO: WhatsApp number, digits only with country code. Leave '' to reuse `phone`. */
+  /** Main number: digits only with country code. */
+  phone: '919888485910',
+  /** Second shop number (shown on the page, also in Google data). */
+  phone2: '919888355910',
+  /** WhatsApp number, digits only with country code. Leave '' to reuse `phone`. */
   whatsapp: '',
   /** TODO: optional */
   email: '',
@@ -42,8 +44,6 @@ export const business = {
   mapsQuery: 'S K Jain And Sons, Katra Ahluwalia, Amritsar 143006',
   /** TODO: your Google review link (Google Business Profile → Ask for reviews). */
   reviewUrl: '',
-  /** Listing where the full number is currently shown, used as a fallback contact. */
-  listingUrl: 'https://www.textileinfomedia.com/s-k-jain-and-sons',
 
   /** 24h times, IST. Sunday closed. */
   hours: [
@@ -58,9 +58,9 @@ export const business = {
 
   businessTypes: ['Manufacturer', 'Wholesaler', 'Supplier'],
 
-  /** TODO: optional social links. Empty ones are hidden. */
+  /** Optional social links. Empty ones are hidden. */
   social: {
-    instagram: '',
+    instagram: 'https://www.instagram.com/namah_asr/',
     facebook: '',
     youtube: '',
   },
@@ -138,7 +138,45 @@ export const collections = [
     items: ['Suit pieces', 'Dress materials'],
     tone: 'from-[#5a3a1f] to-[#9a6a3c]',
   },
-]
+].map((c) => ({ ...c, group: 'wear' as const }))
+
+/** Laces & embroidery material range (Instagram: @namah_asr) */
+export const materials = [
+  {
+    slug: 'laces',
+    name: 'Laces & Borders',
+    pa: 'ਲੇਸ',
+    blurb: 'All types of laces and borders for suits, dupattas and lehengas.',
+    items: ['Fancy laces', 'Borders', 'Gota & zari lace'],
+    tone: 'from-[#7a1f2b] to-[#c2185b]',
+  },
+  {
+    slug: 'zari-thread',
+    name: 'Zari Threads',
+    pa: 'ਜ਼ਰੀ',
+    blurb: 'Gold and silver zari threads for hand and machine work.',
+    items: ['Gold zari', 'Silver zari', 'Coloured zari'],
+    tone: 'from-[#8a5a00] to-[#e8a33d]',
+  },
+  {
+    slug: 'embroidery-thread',
+    name: 'Embroidery Threads',
+    pa: 'ਧਾਗਾ',
+    blurb: 'Embroidery threads in every shade — including the silk-look floss used for phulkari.',
+    items: ['Embroidery threads', 'Phulkari threads', 'All shades'],
+    tone: 'from-[#0f5c4d] to-[#3b2a6b]',
+  },
+  {
+    slug: 'beads-tilla',
+    name: 'Beads, Tilla & Material',
+    pa: 'ਮੋਤੀ · ਤਿੱਲਾ',
+    blurb: 'Beads, tilla and everything else your embroidery work needs.',
+    items: ['Beads', 'Tilla', 'Sequins & stones', 'Embroidery material'],
+    tone: 'from-[#9c2f6b] to-[#e8a33d]',
+  },
+].map((c) => ({ ...c, group: 'material' as const }))
+
+export const allRanges = [...collections, ...materials]
 
 export const faqs = [
   {
@@ -154,8 +192,16 @@ export const faqs = [
     a: 'Yes. We are manufacturers, wholesalers and suppliers of women’s ethnic wear. Shopkeepers and resellers can send their requirement on WhatsApp or visit the shop.',
   },
   {
-    q: 'What do you make?',
-    a: 'Punjabi suits, phulkari suits and dupattas, kurtis (cotton, rayon, georgette, chikan, handloom), palazzo and kurti-pant sets, anarkali and designer suits, unstitched woolen suits and dress materials.',
+    q: 'What do you sell?',
+    a: 'Two ranges. Ethnic wear: Punjabi suits, phulkari suits and dupattas, kurtis (cotton, rayon, georgette, chikan, handloom), palazzo and kurti-pant sets, anarkali and designer suits, unstitched woolen suits and dress materials. Embroidery material: all types of laces, zari threads, embroidery threads, beads and tilla.',
+  },
+  {
+    q: 'Do you sell laces and embroidery material for boutiques and tailors?',
+    a: 'Yes — laces, borders, zari and embroidery threads, beads and tilla, in retail and wholesale quantities. See our latest stock on Instagram @namah_asr or ask on WhatsApp.',
+  },
+  {
+    q: 'What is your phone number?',
+    a: 'Call or WhatsApp +91 98884 85910, or call +91 98883 55910.',
   },
   {
     q: 'Can I see the latest designs before visiting?',
@@ -228,16 +274,18 @@ export function structuredData() {
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Women’s ethnic wear',
-      itemListElement: collections.map((c) => ({
+      name: 'Ethnic wear, laces & embroidery material',
+      itemListElement: allRanges.map((c) => ({
         '@type': 'OfferCatalog',
         name: c.name,
         description: c.blurb,
       })),
     },
-    knowsAbout: collections.map((c) => c.name),
+    knowsAbout: allRanges.map((c) => c.name),
   }
   if (business.phone) store.telephone = `+${business.phone}`
+  if (business.phone2)
+    store.contactPoint = [business.phone, business.phone2].map((n) => ({ '@type': 'ContactPoint', telephone: `+${n}`, contactType: 'sales', areaServed: 'IN' }))
   if (business.email) store.email = business.email
   if (business.mapsUrl) store.hasMap = business.mapsUrl
   const sameAs = Object.values(business.social).filter(Boolean)

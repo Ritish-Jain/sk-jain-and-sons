@@ -1,4 +1,4 @@
-import { business, collections, fullAddress, hoursLabel } from '@/business'
+import { allRanges, business, formatPhone, fullAddress, hoursLabel } from '@/business'
 import { Logo } from './shared'
 
 export default function Footer() {
@@ -12,22 +12,28 @@ export default function Footer() {
           <p className="mt-4 text-sm">{business.description}</p>
         </div>
         <div>
-          <h2 className="font-sans text-sm font-semibold uppercase tracking-widest text-gold">Collections</h2>
+          <h2 className="font-sans text-sm font-semibold uppercase tracking-widest text-gold">What we sell</h2>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            {collections.map((c) => <li key={c.slug}><a href={`#${c.slug}`} className="hover:text-cream">{c.name}</a></li>)}
+            {allRanges.map((c) => <li key={c.slug}><a href={`#${c.slug}`} className="hover:text-cream">{c.name}</a></li>)}
           </ul>
         </div>
         <div className="text-sm">
           <h2 className="font-sans text-sm font-semibold uppercase tracking-widest text-gold">Shop</h2>
           <p className="mt-4">{fullAddress}</p>
           <p className="mt-2">Mon–Sat: {hoursLabel(weekday)} · Sun: Closed</p>
+          {business.phone && (
+            <p className="mt-2">
+              <a href={`tel:+${business.phone}`} className="hover:text-cream">{formatPhone(business.phone)}</a>
+              {business.phone2 && <> · <a href={`tel:+${business.phone2}`} className="hover:text-cream">{formatPhone(business.phone2)}</a></>}
+            </p>
+          )}
           {social.length > 0 && (
             <p className="mt-4 flex gap-4">{social.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noopener" className="capitalize hover:text-cream">{k}</a>)}</p>
           )}
         </div>
       </div>
       <p className="mx-auto mt-12 max-w-6xl border-t border-cream/10 px-4 pt-6 text-xs text-cream/50 md:px-6">
-        © {new Date().getFullYear()} {business.name}, Amritsar. Punjabi suits, phulkari, kurtis &amp; dupattas — manufacturer and wholesaler.
+        © {new Date().getFullYear()} {business.name}, Amritsar. Punjabi suits, phulkari, kurtis, dupattas, laces, zari &amp; embroidery material — manufacturer and wholesaler.
       </p>
     </footer>
   )

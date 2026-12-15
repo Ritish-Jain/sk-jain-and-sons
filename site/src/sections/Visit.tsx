@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Clock, Mail, MapPin, Phone, Send, Star } from 'lucide-react'
-import { business, formatPhone, fullAddress, hoursLabel, mapEmbedSrc, telLink, whatsappLink, whatsappNumber } from '@/business'
+import { allRanges, business, formatPhone, fullAddress, hoursLabel, mapEmbedSrc, telLink, whatsappLink, whatsappNumber } from '@/business'
 import { CallButton, DirectionsButton, SectionHeading, WhatsAppButton } from './shared'
 import { cn } from '@/lib/utils'
 
@@ -45,7 +45,7 @@ function EnquiryForm() {
         </label>
         <label className="text-sm font-medium">I am looking for
           <select value={interest} onChange={(e) => setInterest(e.target.value)} className={field}>
-            {['Punjabi Suits', 'Phulkari', 'Kurtis', 'Palazzo Sets', 'Anarkali / Designer Suits', 'Dupattas', 'Woolen Suits', 'Dress Material'].map((o) => <option key={o}>{o}</option>)}
+            {allRanges.map((o) => <option key={o.slug}>{o.name}</option>)}
           </select>
         </label>
         <label className="text-sm font-medium">Enquiry type
@@ -77,7 +77,14 @@ export default function Visit() {
               <address className="not-italic">
                 <p className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-rani" aria-hidden="true" />
                   <span><strong className="block text-maroon-deep">{business.name}</strong>{fullAddress}</span></p>
-                {telLink && <p className="mt-3 flex gap-3"><Phone className="size-5 shrink-0 text-rani" aria-hidden="true" /><a href={telLink} className="hover:underline">{formatPhone(business.phone)}</a></p>}
+                {telLink && (
+                  <p className="mt-3 flex gap-3"><Phone className="size-5 shrink-0 text-rani" aria-hidden="true" />
+                    <span>
+                      <a href={telLink} className="hover:underline">{formatPhone(business.phone)}</a>
+                      {business.phone2 && <> · <a href={`tel:+${business.phone2}`} className="hover:underline">{formatPhone(business.phone2)}</a></>}
+                    </span>
+                  </p>
+                )}
                 {business.email && <p className="mt-3 flex gap-3"><Mail className="size-5 shrink-0 text-rani" aria-hidden="true" /><a href={`mailto:${business.email}`} className="hover:underline">{business.email}</a></p>}
               </address>
 

@@ -2,7 +2,7 @@ import { Clock, MapPin, Factory } from 'lucide-react'
 import BlurText from '@/components/BlurText'
 import ShinyText from '@/components/ShinyText'
 import CircularText from '@/components/CircularText'
-import { business, collections } from '@/business'
+import { business, allRanges } from '@/business'
 import { CallButton, DirectionsButton, WhatsAppButton } from './shared'
 
 export default function Hero() {
@@ -28,8 +28,9 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-pretty text-lg text-muted-foreground">
-            Punjabi suits, phulkari, kurtis, palazzo sets and dupattas — made and sold from our shop in
-            Katra Ahluwalia, a short walk from the Golden Temple. Wholesale buyers and shoppers both welcome.
+            Punjabi suits, phulkari, kurtis, palazzo sets and dupattas — plus laces, zari, embroidery threads,
+            beads and tilla. All from our shop in Katra Ahluwalia, a short walk from the Golden Temple.
+            Wholesale buyers and shoppers both welcome.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -49,10 +50,10 @@ export default function Hero() {
           <div className="phulkari relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-maroon/30 ring-1 ring-gold/40">
             <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep via-maroon-deep/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-cream">
-              <p className="font-pa text-sm text-gold-soft" lang="pa">ਫੁਲਕਾਰੀ · ਪੰਜਾਬੀ ਸੂਟ · ਕੁੜਤੀ</p>
-              <p className="mt-1 font-display text-2xl font-semibold">{collections.length} collections under one roof</p>
+              <p className="font-pa text-sm text-gold-soft" lang="pa">ਫੁਲਕਾਰੀ · ਪੰਜਾਬੀ ਸੂਟ · ਜ਼ਰੀ · ਲੇਸ</p>
+              <p className="mt-1 font-display text-2xl font-semibold">{allRanges.length} ranges under one roof</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {collections.slice(0, 5).map((c) => (
+                {[...allRanges.slice(0, 3), ...allRanges.slice(8, 11)].map((c) => (
                   <a key={c.slug} href={`#${c.slug}`} className="rounded-full bg-cream/15 px-3 py-1 text-xs backdrop-blur transition hover:bg-cream/25">{c.name}</a>
                 ))}
               </div>

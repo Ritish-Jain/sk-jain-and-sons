@@ -1,11 +1,11 @@
 import { MessageSquareText, Images, PackageCheck, Store } from 'lucide-react'
 import CountUp from '@/components/CountUp'
 import FadeContent from '@/components/FadeContent'
-import { business, collections } from '@/business'
+import { business, allRanges } from '@/business'
 import { SectionHeading, WhatsAppButton } from './shared'
 
 const steps = [
-  { icon: MessageSquareText, title: 'Tell us what you need', text: 'Send the styles, fabrics, colours and quantity on WhatsApp — or just walk into the shop.' },
+  { icon: MessageSquareText, title: 'Tell us what you need', text: 'Send the styles, fabrics, laces or threads, colours and quantity on WhatsApp — or just walk into the shop.' },
   { icon: Images, title: 'See current designs', text: 'We share photos of what’s in stock and what can be made for you.' },
   { icon: PackageCheck, title: 'Confirm your order', text: 'Agree the price and quantity directly with the maker — no middlemen.' },
   { icon: Store, title: 'Pick up or arrange delivery', text: 'Collect from Katra Ahluwalia or talk to us about getting it to you.' },
@@ -28,7 +28,7 @@ export default function Wholesale() {
 
         <dl className="mx-auto mb-14 grid max-w-3xl grid-cols-3 gap-4 text-center">
           {[
-            { n: collections.length, label: 'collections' },
+            { n: allRanges.length, label: 'product ranges' },
             { n: openDays, label: 'days a week open' },
             { n: 0, label: 'middlemen', from: 9 },
           ].map((s) => (
