@@ -4,24 +4,16 @@ import { Logo, WhatsAppButton, CallButton } from './shared'
 import { cn } from '@/lib/utils'
 
 const links = [
-  { href: '#collections', label: 'Collections' },
+  { href: '#collections', label: 'What we sell' },
   { href: '#wholesale', label: 'Wholesale' },
-  { href: '#about', label: 'About' },
+  { href: '#reviews', label: 'Reviews' },
   { href: '#faq', label: 'FAQ' },
   { href: '#visit', label: 'Visit us' },
 ]
 
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -40,22 +32,22 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className={cn('fixed inset-x-0 top-0 z-50 transition-all', scrolled || open ? 'bg-cream/90 shadow-sm backdrop-blur-md' : 'bg-transparent')}>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-20 md:px-6">
+    <header className="sticky top-0 z-50 border-b border-border bg-muslin/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-6">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-medium text-ink/80 transition hover:text-maroon">{l.label}</a>
+            <a key={l.href} href={l.href} className="font-semibold text-ink/80 underline-offset-8 hover:text-madder hover:underline hover:decoration-rani hover:decoration-2">{l.label}</a>
           ))}
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
-          <CallButton label="Call" className="px-4 py-2.5" />
-          <WhatsAppButton label="WhatsApp" className="px-4 py-2.5" />
+          <CallButton label="Call" className="min-h-10 px-4" />
+          <WhatsAppButton label="WhatsApp" className="min-h-10 px-4" />
         </div>
         <button
           ref={toggleRef}
           type="button"
-          className="grid size-11 place-items-center rounded-full text-maroon lg:hidden"
+          className="grid size-11 place-items-center rounded-md text-madder lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -65,11 +57,11 @@ export default function Header() {
         </button>
       </div>
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="h-[calc(100dvh-4rem)] border-t border-border bg-cream px-6 py-6 lg:hidden">
-          <ul className="space-y-1">
+        <nav id="mobile-menu" aria-label="Mobile" className={cn('h-[calc(100dvh-4rem)] border-t border-border bg-muslin px-6 py-6 lg:hidden')}>
+          <ul>
             {links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-lg py-3 font-display text-2xl text-maroon-deep">{l.label}</a>
+              <li key={l.href} className="border-b border-border">
+                <a href={l.href} onClick={() => setOpen(false)} className="block py-4 font-display text-3xl text-madder">{l.label}</a>
               </li>
             ))}
           </ul>

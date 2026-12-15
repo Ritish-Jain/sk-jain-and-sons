@@ -37,10 +37,10 @@ function EnquiryForm() {
     const msg = `Hello S K Jain & Sons,\nName: ${who}\nEnquiry: ${type}\nInterested in: ${interest}${details ? `\nDetails: ${details}` : ''}`
     window.open(whatsappLink(msg), '_blank', 'noopener')
   }
-  const field = 'mt-1 w-full rounded-xl border border-border bg-cream/50 px-4 py-3 text-base outline-none focus:border-gold focus:ring-2 focus:ring-gold/30'
+  const field = 'mt-1 w-full rounded-md border-2 border-border bg-muslin px-4 py-3 text-base outline-none focus:border-pat'
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-border bg-white p-6 shadow-sm">
-      <h3 className="text-2xl font-semibold text-maroon-deep">Quick enquiry</h3>
+    <form onSubmit={submit} className="rounded-md border-2 border-madder/15 bg-white p-6">
+      <h3 className="text-3xl text-madder">Quick enquiry</h3>
       <p className="mt-1 text-sm text-muted-foreground">Fill this in and it opens WhatsApp with your message ready to send.</p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium sm:col-span-2">Your name
@@ -60,7 +60,7 @@ function EnquiryForm() {
           <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} className={field} />
         </label>
       </div>
-      <button type="submit" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 font-semibold text-white hover:brightness-110">
+      <button type="submit" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-whatsapp px-5 py-3 font-semibold text-white hover:bg-[#0f6332]">
         <Send className="size-4" aria-hidden="true" /> Send on WhatsApp
       </button>
     </form>
@@ -70,16 +70,16 @@ function EnquiryForm() {
 export default function Visit() {
   const status = useShopStatus()
   return (
-    <section id="visit" className="py-20 md:py-28" aria-labelledby="visit-title">
+    <section id="visit" className="py-16 md:py-24" aria-labelledby="visit-title">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <SectionHeading id="visit-title" eyebrow="Visit us" title="Find us near the Golden Temple" intro={`${business.address.landmark} — ${business.landmarks}.`} />
+        <SectionHeading id="visit-title" title="Find us near the Golden Temple" intro={`${business.address.landmark} — ${business.landmarks}.`} />
 
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-6">
-            <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+            <div className="rounded-md border-2 border-madder/15 bg-white p-6">
               <address className="not-italic">
                 <p className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-rani" aria-hidden="true" />
-                  <span><strong className="block text-maroon-deep">{business.name}</strong>{fullAddress}</span></p>
+                  <span><strong className="block text-madder">{business.name}</strong>{fullAddress}</span></p>
                 {telLink && (
                   <p className="mt-3 flex gap-3"><Phone className="size-5 shrink-0 text-rani" aria-hidden="true" />
                     <span>
@@ -98,14 +98,14 @@ export default function Visit() {
               </address>
 
               <ul className="mt-5 flex flex-wrap gap-2">
-                {business.attributes.map((a) => <li key={a} className="rounded-full bg-sand px-3 py-1 text-xs font-medium text-ink/80">✓ {a}</li>)}
+                {business.attributes.map((a) => <li key={a} className="rounded-sm bg-cotton px-3 py-1 text-sm font-medium text-ink/80">✓ {a}</li>)}
               </ul>
 
               <div className="mt-6 flex items-center gap-2">
                 <Clock className="size-5 text-rani" aria-hidden="true" />
-                <h3 className="font-sans text-base font-semibold tracking-normal">Opening hours</h3>
+                <h3 className="text-2xl text-madder">Opening hours</h3>
                 {status && (
-                  <span className={cn('ml-auto rounded-full px-3 py-1 text-xs font-semibold', status.open ? 'bg-whatsapp/10 text-[#0f5f30]' : 'bg-maroon/10 text-maroon')}>
+                  <span className={cn('ml-auto rounded-sm px-3 py-1 text-sm font-semibold', status.open ? 'bg-whatsapp/10 text-[#0f5f30]' : 'bg-madder/10 text-madder')}>
                     {status.open ? '● Open now' : '● Closed now'}
                   </span>
                 )}
@@ -113,7 +113,7 @@ export default function Visit() {
               <table className="mt-3 w-full text-sm">
                 <tbody>
                   {business.hours.map((h) => (
-                    <tr key={h.day} className={cn('border-b border-border/60 last:border-0', status?.today === h.day && 'font-semibold text-maroon')}>
+                    <tr key={h.day} className={cn('border-b border-border/60 last:border-0', status?.today === h.day && 'font-semibold text-madder')}>
                       <th scope="row" className="py-2 text-left font-normal">{h.day}</th>
                       <td className="py-2 text-right">{hoursLabel(h)}</td>
                     </tr>
@@ -127,15 +127,15 @@ export default function Visit() {
                 <WhatsAppButton label="WhatsApp" />
               </div>
               {business.reviewUrl && (
-                <a href={business.reviewUrl} target="_blank" rel="noopener" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-rani hover:underline">
-                  <Star className="size-4 fill-gold text-gold" aria-hidden="true" /> Bought from us? Leave a Google review
+                <a href={business.reviewUrl} target="_blank" rel="noopener" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-rani hover:underline">
+                  <Star className="size-4 fill-pat text-pat" aria-hidden="true" /> Bought from us? Leave a Google review
                 </a>
               )}
             </div>
             <EnquiryForm />
           </div>
 
-          <div className="min-h-[360px] overflow-hidden rounded-2xl border border-border shadow-sm lg:min-h-full">
+          <div className="min-h-[360px] overflow-hidden rounded-md border-2 border-madder/15 lg:min-h-full">
             <iframe
               title={`Map showing ${business.name}, Katra Ahluwalia, Amritsar`}
               src={mapEmbedSrc}

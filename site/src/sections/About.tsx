@@ -1,50 +1,35 @@
-import FadeContent from '@/components/FadeContent'
 import { SectionHeading } from './shared'
 
 const points = [
-  { title: 'Manufacturers first', text: 'We make our own suits and kurtis in Amritsar, so quality is in our hands from fabric to finish.' },
-  { title: 'Rooted in the Golden Temple bazaar', text: 'Our shop sits in Katra Ahluwalia, Bazar Bikaneria — the heart of Amritsar’s cloth market.' },
-  { title: 'Authentic Amritsari style', text: 'From phulkari to woolen suits for winter, our collection is the real thing, not a copy.' },
+  { title: 'We make what we sell', text: 'Our suits and kurtis are made in Amritsar, so we control the quality from fabric to finish.' },
+  { title: 'In the Golden Temple bazaar', text: 'The shop is in Katra Ahluwalia, Bazar Bikaneria, in the middle of Amritsar’s cloth market.' },
+  { title: 'Real Amritsari style', text: 'Phulkari, Punjabi suits and woollen suits for the winter, made the way Amritsar wears them.' },
 ]
 
 export default function About() {
   return (
-    <section id="about" className="py-20 md:py-28" aria-labelledby="about-title">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 md:px-6 lg:grid-cols-2 lg:items-center">
+    <section id="about" className="py-16 md:py-24" aria-labelledby="about-title">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 md:px-6 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <SectionHeadingLeft />
-          <p className="text-lg text-muted-foreground">
-            Welcome to S K Jain &amp; Sons, your go-to place for Amritsari ethnic clothing. We are a family business
-            and a wholesale kurta and suit store in Amritsar, and because we manufacture in the centre of the city,
-            our collection is authentic and made to last.
-          </p>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Whether you run a boutique and need steady stock, or you are visiting the Golden Temple and want a suit
-            to take home, you will find it here — phulkari suits, Punjabi suits, unstitched woolen suits, palazzo
-            suits and Golden Temple bazaar dress materials. And for boutiques, tailors and embroiderers we stock
-            all types of laces, zari and embroidery threads, beads and tilla.
+          <SectionHeading id="about-title" title="A family shop in the heart of Amritsar" />
+          <p className="max-w-xl text-lg text-ink/85">
+            S K Jain &amp; Sons is a family business: a manufacturer and wholesale suit and kurta store in Amritsar.
+            Boutiques come to us for steady stock. Visitors to the Golden Temple come for a suit to take home.
+            Tailors and embroiderers come for laces, zari and embroidery threads, beads and tilla.
           </p>
         </div>
-        <FadeContent stagger={0.12} className="space-y-4">
+        <ul className="self-end">
           {points.map((p) => (
-            <div key={p.title} className="flex gap-4 rounded-2xl border border-border bg-white p-6 shadow-sm">
-              <span className="mt-1 size-3 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+            <li key={p.title} className="flex gap-4 border-b border-border py-5 first:pt-0">
+              <span className="mt-2 size-3 shrink-0 rotate-45 bg-rani" aria-hidden="true" />
               <div>
-                <h3 className="text-xl font-semibold text-maroon-deep">{p.title}</h3>
-                <p className="mt-1 text-muted-foreground">{p.text}</p>
+                <h3 className="text-2xl text-madder">{p.title}</h3>
+                <p className="mt-1 text-ink/80">{p.text}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </FadeContent>
+        </ul>
       </div>
     </section>
-  )
-}
-
-function SectionHeadingLeft() {
-  return (
-    <div className="[&>div]:mx-0 [&>div]:text-left [&>div]:mb-6">
-      <SectionHeading id="about-title" eyebrow="About us" title="A family of makers in the heart of Amritsar" />
-    </div>
   )
 }

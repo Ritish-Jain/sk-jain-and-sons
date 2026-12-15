@@ -47,4 +47,13 @@ test.describe('SEO', () => {
       expect((await request.get(p)).ok(), p).toBe(true)
     }
   })
+
+  test('llms.txt summarises the shop for AI assistants', async ({ request }) => {
+    const res = await request.get('/llms.txt')
+    expect(res.ok()).toBe(true)
+    const text = await res.text()
+    expect(text.startsWith('# S K Jain & Sons')).toBe(true)
+    expect(text).toContain('Open every day, 5:30 AM – 11:30 PM')
+    expect(text).toContain('WhatsApp: +91 98150 88002')
+  })
 })

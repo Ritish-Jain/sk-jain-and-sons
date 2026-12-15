@@ -6,7 +6,7 @@ test.describe('home page', () => {
     await page.goto('/')
     await expect(page).toHaveTitle(/S K Jain & Sons Amritsar/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Amritsari ethnic wear')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('S K Jain & Sons')
     // hydration is complete once the live open/closed badge has rendered
     await expect(page.getByText(/● (Open|Closed) now/)).toBeVisible()
     expect(consoleErrors).toEqual([])

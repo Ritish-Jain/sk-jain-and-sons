@@ -1,70 +1,72 @@
 import { ArrowUpRight } from 'lucide-react'
-import SpotlightCard from '@/components/SpotlightCard'
-import FadeContent from '@/components/FadeContent'
 import { business, collections, materials, whatsappLink } from '@/business'
-import { InstagramIcon, SectionHeading } from './shared'
+import { InstagramIcon, SectionHeading, Stitch } from './shared'
 
 type Range = (typeof collections)[number] | (typeof materials)[number]
 
-function RangeCard({ c }: { c: Range }) {
+/** Phulkari thread colours, one per row */
+const THREADS = ['#c41d63', '#f2b100', '#17693f', '#e0601b', '#3b3f8f', '#9c1d3a', '#5e1a12', '#b8860b']
+
+function RangeRow({ c, i }: { c: Range; i: number }) {
   const link = whatsappLink(`Hello S K Jain & Sons, please share your latest ${c.name} designs.`)
   return (
-    <SpotlightCard theme="light" spotlightColor="rgba(232, 163, 61, 0.28)" className="!rounded-2xl !border-border !bg-white !p-0">
-      <article id={c.slug} className="flex h-full flex-col">
-        <div className={`phulkari relative h-28 overflow-hidden rounded-t-2xl bg-gradient-to-br ${c.tone}`}>
-          <div className={`absolute inset-0 bg-gradient-to-br ${c.tone} opacity-80`} />
-          <span lang="pa" className="absolute bottom-3 left-4 font-pa text-xl text-cream/95">{c.pa}</span>
-        </div>
-        <div className="flex flex-1 flex-col p-5">
-          <h4 className="font-display text-xl font-semibold text-maroon-deep">{c.name}</h4>
-          <p className="mt-2 text-sm text-muted-foreground">{c.blurb}</p>
-          <ul className="mt-4 flex flex-wrap gap-1.5">
-            {c.items.map((i) => (
-              <li key={i} className="rounded-full bg-sand px-2.5 py-1 text-xs text-ink/80">{i}</li>
-            ))}
-          </ul>
+    <article id={c.slug} className="grid grid-cols-[4.5rem_1fr] gap-4 rounded-md py-5 transition-colors hover:bg-cotton/70 sm:grid-cols-[5.5rem_1fr] sm:gap-5">
+        <div className="darn aspect-square rounded-sm" style={{ ['--swatch' as string]: THREADS[i % THREADS.length] }} aria-hidden="true" />
+        <div>
+          <h4 className="text-[1.65rem] text-madder">
+            {c.name} <span lang="pa" className="ml-1 font-pa text-lg font-semibold text-rani">{c.pa}</span>
+          </h4>
+          <p className="mt-1 text-ink/80">{c.blurb}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{c.items.join(', ')}</p>
           {link && (
-            <a href={link} target="_blank" rel="noopener" className="mt-auto inline-flex min-h-11 items-center gap-1 pt-3 text-sm font-semibold text-rani hover:underline">
-              Ask on WhatsApp <ArrowUpRight className="size-4" aria-hidden="true" />
+            <a href={link} target="_blank" rel="noopener" className="mt-1 inline-flex min-h-11 items-center gap-1 font-semibold text-tota underline decoration-2 underline-offset-4 hover:text-madder">
+              Ask about {c.name.toLowerCase()} <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           )}
         </div>
-      </article>
-    </SpotlightCard>
+    </article>
+  )
+}
+
+function Group({ title, ranges, offset = 0, aside }: { title: string; ranges: Range[]; offset?: number; aside?: React.ReactNode }) {
+  return (
+    <div className="mt-12 first:mt-0">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h3 className="text-3xl text-madder md:text-4xl">{title}</h3>
+        {aside}
+      </div>
+      <Stitch className="mt-3 text-pat" />
+      <div className="grid gap-x-10 divide-y divide-border md:grid-cols-2 md:divide-y-0">
+        {ranges.map((c, i) => <RangeRow key={c.slug} c={c} i={i + offset} />)}
+      </div>
+    </div>
   )
 }
 
 export default function Collections() {
   return (
-    <section id="collections" className="py-20 md:py-28" aria-labelledby="collections-title">
+    <section id="collections" className="py-16 md:py-24" aria-labelledby="collections-title">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading
           id="collections-title"
-          eyebrow="What we sell"
-          title="Ethnic wear, and everything to embroider it"
-          intro="Two ranges under one roof near the Golden Temple. Ask on WhatsApp for the latest designs and stock."
+          title="What we sell"
+          intro="Two ranges under one roof: clothes we make, and everything you need to embroider them. Message us for photos of what’s in stock today."
         />
-
-        <h3 className="mb-5 flex items-center gap-3 font-display text-2xl font-semibold text-maroon">
-          <span className="size-2.5 rotate-45 bg-gold" aria-hidden="true" /> Ethnic wear
-        </h3>
-        <FadeContent stagger={0.08} duration={700} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {collections.map((c) => <RangeCard key={c.slug} c={c} />)}
-        </FadeContent>
-
-        <div id="embroidery-material" className="mb-5 mt-16 flex flex-wrap items-end justify-between gap-3">
-          <h3 className="flex items-center gap-3 font-display text-2xl font-semibold text-maroon">
-            <span className="size-2.5 rotate-45 bg-gold" aria-hidden="true" /> Laces &amp; embroidery material
-          </h3>
-          {business.social.instagramLaces && (
-            <a href={business.social.instagramLaces} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-sm font-semibold text-rani hover:underline">
-              <InstagramIcon className="size-4" /> See latest stock on @namah_asr
-            </a>
-          )}
+        <Group title="Ethnic wear" ranges={collections} />
+        <div id="embroidery-material">
+          <Group
+            title="Laces and embroidery material"
+            ranges={materials}
+            offset={3}
+            aside={
+              business.social.instagramLaces && (
+                <a href={business.social.instagramLaces} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 font-semibold text-rani hover:underline">
+                  <InstagramIcon className="size-5" /> Latest stock on @namah_asr
+                </a>
+              )
+            }
+          />
         </div>
-        <FadeContent stagger={0.08} duration={700} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {materials.map((c) => <RangeCard key={c.slug} c={c} />)}
-        </FadeContent>
       </div>
     </section>
   )
