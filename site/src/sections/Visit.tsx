@@ -97,7 +97,7 @@ export default function Visit() {
                 <Clock className="size-5 text-rani" aria-hidden="true" />
                 <h3 className="font-sans text-base font-semibold tracking-normal">Opening hours</h3>
                 {status && (
-                  <span className={cn('ml-auto rounded-full px-3 py-1 text-xs font-semibold', status.open ? 'bg-whatsapp/15 text-whatsapp' : 'bg-maroon/10 text-maroon')}>
+                  <span className={cn('ml-auto rounded-full px-3 py-1 text-xs font-semibold', status.open ? 'bg-whatsapp/10 text-[#0f5f30]' : 'bg-maroon/10 text-maroon')}>
                     {status.open ? '● Open now' : '● Closed now'}
                   </span>
                 )}

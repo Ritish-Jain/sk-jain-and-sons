@@ -8,8 +8,7 @@ import { CallButton, DirectionsButton, WhatsAppButton } from './shared'
 export default function Hero() {
   return (
     <section id="top" className="phulkari-soft relative overflow-hidden pt-24 md:pt-32" aria-labelledby="hero-title">
-      <div className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -left-40 top-60 size-[28rem] rounded-full bg-rani/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_0%,rgba(232,163,61,0.22),transparent_45%),radial-gradient(circle_at_0%_60%,rgba(194,24,91,0.10),transparent_40%)]" aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 md:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pb-24">
         <div>

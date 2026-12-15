@@ -32,7 +32,7 @@ export default function Footer() {
           )}
         </div>
       </div>
-      <p className="mx-auto mt-12 max-w-6xl border-t border-cream/10 px-4 pt-6 text-xs text-cream/50 md:px-6">
+      <p className="mx-auto mt-12 max-w-6xl border-t border-cream/10 px-4 pt-6 text-xs text-cream/65 md:px-6">
         © {new Date().getFullYear()} {business.name}, Amritsar. Punjabi suits, phulkari, kurtis, dupattas, laces, zari &amp; embroidery material — manufacturer and wholesaler.
       </p>
     </footer>

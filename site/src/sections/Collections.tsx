@@ -48,7 +48,7 @@ export default function Collections() {
         <h3 className="mb-5 flex items-center gap-3 font-display text-2xl font-semibold text-maroon">
           <span className="size-2.5 rotate-45 bg-gold" aria-hidden="true" /> Ethnic wear
         </h3>
-        <FadeContent stagger={0.08} blur duration={700} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <FadeContent stagger={0.08} duration={700} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {collections.map((c) => <RangeCard key={c.slug} c={c} />)}
         </FadeContent>
 
@@ -62,7 +62,7 @@ export default function Collections() {
             </a>
           )}
         </div>
-        <FadeContent stagger={0.08} blur duration={700} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <FadeContent stagger={0.08} duration={700} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {materials.map((c) => <RangeCard key={c.slug} c={c} />)}
         </FadeContent>
       </div>
