@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Clock, Mail, MapPin, Phone, Send, Star } from 'lucide-react'
+import { Clock, Mail, MapPin, MessageCircle, Phone, Send, Star } from 'lucide-react'
 import { allRanges, business, formatPhone, fullAddress, hoursLabel, mapEmbedSrc, telLink, whatsappLink, whatsappNumber } from '@/business'
 import { CallButton, DirectionsButton, SectionHeading, WhatsAppButton } from './shared'
 import { cn } from '@/lib/utils'
@@ -83,6 +83,11 @@ export default function Visit() {
                       <a href={telLink} className="hover:underline">{formatPhone(business.phone)}</a>
                       {business.phone2 && <> · <a href={`tel:+${business.phone2}`} className="hover:underline">{formatPhone(business.phone2)}</a></>}
                     </span>
+                  </p>
+                )}
+                {whatsappNumber && (
+                  <p className="mt-3 flex gap-3"><MessageCircle className="size-5 shrink-0 text-whatsapp" aria-hidden="true" />
+                    <a href={whatsappLink()} target="_blank" rel="noopener" className="hover:underline">WhatsApp {formatPhone(whatsappNumber)}</a>
                   </p>
                 )}
                 <p className="mt-3 pl-8 text-sm text-muted-foreground">Plus code: {business.plusCode}</p>

@@ -20,12 +20,14 @@ export const business = {
   /** The live address of the site, no trailing slash. Set once you deploy. */
   siteUrl: 'https://sk-jain-and-sons.vercel.app', // change if you buy a custom domain
 
-  /** Main number: digits only with country code. */
-  phone: '919888485910',
-  /** Second shop number (shown on the page, also in Google data). */
-  phone2: '919888355910',
-  /** WhatsApp number, digits only with country code. Leave '' to reuse `phone`. */
-  whatsapp: '',
+  /** Number used by every "Call" button. Digits only with country code. */
+  phone: '919888355910',
+  /** Second call number, shown alongside the first. */
+  phone2: '919888485910',
+  /** Number used by every WhatsApp button and the enquiry form. */
+  whatsapp: '919815088002',
+  /** The phone on the Google Business Profile — used in Google structured data so name/address/phone match. */
+  googlePhone: '919888485910',
   /** TODO: optional */
   email: '',
 
@@ -229,7 +231,7 @@ export const faqs = [
   },
   {
     q: 'What is your phone number?',
-    a: 'Call or WhatsApp 098884 85910 to check colours and sizes. You can also call 098883 55910.',
+    a: 'WhatsApp 098150 88002 to check colours, sizes and latest designs. To call the shop, ring 098883 55910 or 098884 85910.',
   },
   {
     q: 'Can I see the latest designs before visiting?',
@@ -351,9 +353,11 @@ export function structuredData() {
     },
     knowsAbout: allRanges.map((c) => c.name),
   }
-  if (business.phone) store.telephone = `+${business.phone}`
-  if (business.phone2)
-    store.contactPoint = [business.phone, business.phone2].map((n) => ({ '@type': 'ContactPoint', telephone: `+${n}`, contactType: 'sales', areaServed: 'IN' }))
+  store.telephone = `+${business.googlePhone || business.phone}`
+  store.contactPoint = [
+    ...[business.phone, business.phone2].filter(Boolean).map((n) => ({ '@type': 'ContactPoint', telephone: `+${n}`, contactType: 'sales', areaServed: 'IN' })),
+    ...(business.whatsapp ? [{ '@type': 'ContactPoint', telephone: `+${business.whatsapp}`, contactType: 'customer service', contactOption: 'WhatsApp', areaServed: 'IN' }] : []),
+  ]
   if (business.email) store.email = business.email
   const sameAs = [...Object.values(business.social), `https://maps.google.com/?cid=${business.mapsCid}`].filter(Boolean)
   if (sameAs.length) store.sameAs = sameAs

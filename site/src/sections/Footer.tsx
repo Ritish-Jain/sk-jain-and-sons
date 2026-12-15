@@ -1,4 +1,4 @@
-import { allRanges, business, formatPhone, fullAddress, hoursSummary } from '@/business'
+import { allRanges, business, formatPhone, fullAddress, hoursSummary, whatsappLink, whatsappNumber } from '@/business'
 import { Logo } from './shared'
 
 export default function Footer() {
@@ -23,10 +23,11 @@ export default function Footer() {
           <p className="mt-2">{hoursSummary()}</p>
           {business.phone && (
             <p className="mt-2">
-              <a href={`tel:+${business.phone}`} className="hover:text-cream">{formatPhone(business.phone)}</a>
+              Call: <a href={`tel:+${business.phone}`} className="hover:text-cream">{formatPhone(business.phone)}</a>
               {business.phone2 && <> · <a href={`tel:+${business.phone2}`} className="hover:text-cream">{formatPhone(business.phone2)}</a></>}
             </p>
           )}
+          {whatsappNumber && <p className="mt-1">WhatsApp: <a href={whatsappLink()} target="_blank" rel="noopener" className="hover:text-cream">{formatPhone(whatsappNumber)}</a></p>}
           {social.length > 0 && (
             <p className="mt-4 flex gap-4">{social.map(([k, v]) => <a key={k} href={v} target="_blank" rel="noopener" className="hover:text-cream">{labels[k] ?? k}</a>)}</p>
           )}
