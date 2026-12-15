@@ -1,0 +1,151 @@
+<div align="center">
+
+<img src="site/public/logo.png" width="84" alt="S K Jain & Sons logo" />
+
+# S K Jain &amp; Sons — Website
+
+**Amritsari ethnic wear &amp; embroidery material, straight from the maker.**
+A fast, mobile-first, SEO-ready website for a family-run clothing manufacturer and wholesaler
+in Katra Ahluwalia, about 300 m from the Golden Temple, Amritsar.
+
+[**Live site →**](https://sk-jain-and-sons.vercel.app) &nbsp;·&nbsp;
+[Google Maps listing](https://maps.google.com/?cid=9566748914239380303) &nbsp;·&nbsp;
+[Instagram](https://www.instagram.com/swag_nal_style/)
+
+![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss&logoColor=white)
+![Deployed on Vercel](https://img.shields.io/badge/Vercel-deployed-000?logo=vercel&logoColor=white)
+
+<img src="docs/screenshots/desktop-hero.png" alt="Desktop home page: 'Amritsari ethnic wear, straight from the maker' with WhatsApp, call and directions buttons" width="100%" />
+
+</div>
+
+---
+
+## The brief
+
+S K Jain &amp; Sons had a well-reviewed Google Business Profile (★ 5.0) but no website — its Google
+"Website" link pointed at an Instagram page. The goal was a site that:
+
+- turns local searches ("suit shop near Golden Temple", "phulkari dupatta Amritsar") into **calls, WhatsApp chats and walk-ins**;
+- works well on **cheap phones and mobile data**, which is how most customers browse;
+- reflects the shop's two ranges — **ethnic wear** and **laces &amp; embroidery material** — and serves both shoppers and wholesale buyers;
+- costs **nothing to host** and is easy for the family to update.
+
+## Results
+
+Lighthouse scores for the production build (Google Lighthouse, December 2026):
+
+| | Performance | Accessibility | Best Practices | SEO |
+|---|:-:|:-:|:-:|:-:|
+| **Mobile** | 100 | 100 | 100 | 100 |
+| **Desktop** | 100 | 100 | 100 | 100 |
+
+Mobile: first and largest paint at **1.1 s**, **0 ms** blocking time and almost no layout shift (CLS 0.002).
+All of Google's structured data on the page is valid.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/screenshots/mobile-hero.png" alt="Phone view of the home page with the bottom Call / WhatsApp / Directions bar" /></td>
+    <td width="33%"><img src="docs/screenshots/mobile-collections.png" alt="Phone view of the collections section" /></td>
+    <td width="33%"><img src="docs/screenshots/mobile-visit.png" alt="Phone view of the visit section with hours and contact buttons" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Phone home page with a contact bar within thumb reach</sub></td>
+    <td align="center"><sub>Collections: 12 product ranges</sub></td>
+    <td align="center"><sub>Opening hours with a live "Open now" badge</sub></td>
+  </tr>
+</table>
+
+| Collections | Wholesale |
+|---|---|
+| ![Collections grid with Punjabi names on each card](docs/screenshots/desktop-collections.png) | ![Wholesale section with stats and a four-step ordering process](docs/screenshots/desktop-wholesale.png) |
+| **Google reviews** | **Visit us** |
+| ![Three real Google reviews with a 5.0 rating](docs/screenshots/desktop-reviews.png) | ![Address, hours, attributes and an embedded Google Map pinned to the shop](docs/screenshots/desktop-visit.png) |
+
+## Features
+
+**Built to get enquiries**
+- Click-to-call, WhatsApp and directions buttons in the header, the hero, every product card and a sticky bottom bar on phones.
+- An enquiry form that opens WhatsApp with the customer's name, product and quantity already written. It needs no backend or inbox.
+- Each product card has an "Ask on WhatsApp" link that names that range in the message.
+- A wholesale section with a clear four-step ordering process for shopkeepers and boutiques.
+
+**Local SEO**
+- **Pre-rendered HTML**: the React app is rendered to static HTML at build time and then hydrated, so Google and WhatsApp/Facebook link previews see all the content without running JavaScript.
+- **Google structured data** (schema.org): `ClothingStore` with address, coordinates, opening hours, phone numbers, product catalogue and links to the Maps and Instagram profiles; `FAQPage` with nine questions; `WebSite` with the name variants people search for.
+- Title, description, Open Graph and Twitter tags, a canonical URL, location meta tags, and a 1200×630 share image.
+- About 60 target search phrases in English, Hindi and Punjabi, kept in one list in the code.
+- An auto-generated `sitemap.xml` and `robots.txt`.
+- Name, address and phone are identical to the Google Business Profile, as local ranking needs.
+
+**Design**
+- A brand palette taken from phulkari embroidery: maroon, marigold gold and rani pink on a warm cream background. The diamond motif is drawn with pure CSS and SVG, with no image downloads.
+- Fraunces (display serif) and Geist (body) fonts are self-hosted, with no Google Fonts requests. Noto Sans Gurmukhi is used for the Punjabi text (ਜੀ ਆਇਆਂ ਨੂੰ, ਫੁਲਕਾਰੀ…).
+- Animations use [React Bits](https://reactbits.dev): BlurText, ShinyText, CircularText, ScrollVelocity, SpotlightCard, CountUp and FadeContent. All of them respect the system "reduce motion" setting.
+
+**Accessibility and mobile**
+- WCAG AA colour contrast, a skip link, labelled landmarks, keyboard-friendly FAQ accordions (`<details>`), and tap targets of at least 44 px.
+- Uses `100dvh` and safe-area insets so it fits notched phones.
+
+**Live business data**
+- A live "Open now / Closed now" badge calculated in Indian time.
+- The real Google rating, real Google reviews, and "Read all reviews" and "Write a review" links.
+- An announcement banner that mirrors the newest Google Business post.
+
+## How it works
+
+```
+site/
+├── src/
+│   ├── business.ts        ← every business fact: name, phones, hours, ranges, FAQs, reviews,
+│   │                        SEO keywords, plus the schema.org generator
+│   ├── sections/          ← Header, Hero, Marquee, Collections, Wholesale, About, Gallery,
+│   │                        Reviews, Faq, Visit (map + enquiry form), Footer, MobileBar
+│   ├── components/        ← React Bits animation components (copied in, editable)
+│   ├── entry-server.tsx   ← server render entry used at build time
+│   └── main.tsx           ← hydrates the pre-rendered HTML
+├── scripts/prerender.mjs  ← injects HTML, JSON-LD, keywords, canonical URL; writes sitemap/robots
+└── public/                ← favicon, app icons, share image, web manifest
+```
+
+**One source of truth.** Every fact on the site comes from [`site/src/business.ts`](site/src/business.ts). That covers the page text, the meta tags, the structured data and the sitemap. Changing the hours or a phone number there updates every place it appears.
+
+**Build pipeline:** `tsc` → `vite build` (client) → `vite build --ssr` (server bundle) → `prerender.mjs` renders `<App />` to HTML and injects it with the structured data into `dist/index.html`.
+
+## Tech stack
+
+| | |
+|---|---|
+| Framework | React 19, TypeScript, Vite 8 |
+| Styling | Tailwind CSS 4, shadcn/ui setup |
+| Animation | React Bits components (Motion, GSAP) |
+| Icons | Lucide |
+| Rendering | Build-time pre-rendering with `react-dom/server`, then client hydration |
+| Hosting | Vercel (free tier), with automatic HTTPS and a CDN |
+
+## Run it locally
+
+```bash
+cd site
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/, pre-rendered, with sitemap and robots
+npm run preview  # serve the production build
+```
+
+To deploy: `npx vercel deploy --prod` from `site/`, or connect the repository in Vercel with **Root Directory** set to `site`.
+
+## Updating the site
+
+See [`site/README.md`](site/README.md) for instructions written for the shop: changing hours, phone numbers, products and photos, plus the post-launch SEO checklist.
+
+---
+
+<div align="center">
+<sub>S K Jain &amp; Sons · Outside Jain Street, Jalebi Wala Chowk, Katra Ahluwalia, Bazar Bikaneria, Amritsar 143006 · Open every day 5:30 AM – 11:30 PM · 098884 85910</sub>
+</div>
