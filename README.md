@@ -75,6 +75,7 @@ All of Google's structured data on the page is valid.
 - An enquiry form that opens WhatsApp with the customer's name, product and quantity already written. It needs no backend or inbox.
 - Each product card has an "Ask on WhatsApp" link that names that range in the message.
 - A wholesale section with a clear four-step ordering process for shopkeepers and boutiques.
+- A **Google review helper**: customers tap what they bought and what they liked, the site writes a review from those choices (worded differently each time), and one tap copies it and opens the shop's Google review form, where they choose the stars and post from their own account.
 
 **Local SEO**
 - **Pre-rendered HTML**: the React app is rendered to static HTML at build time and then hydrated, so Google and WhatsApp/Facebook link previews see all the content without running JavaScript.
@@ -95,12 +96,12 @@ All of Google's structured data on the page is valid.
 
 **Live business data**
 - A live "Open now / Closed now" badge calculated in Indian time.
-- The real Google rating, real Google reviews, and "Read all reviews" and "Write a review" links.
+- The real Google rating, real Google reviews and a "Read all reviews" link.
 - An announcement banner that mirrors the newest Google Business post.
 
 ## Testing
 
-**28 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
+**32 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
 
 | Area | What's checked |
 |---|---|
@@ -110,6 +111,7 @@ All of Google's structured data on the page is valid.
 | Accessibility | [axe-core](https://github.com/dequelabs/axe-core) finds no WCAG 2.2 AA violations, the skip link comes first in keyboard order, and the phone menu closes with Escape. |
 | Phone layout | Nothing scrolls sideways, the contact bar has Call, WhatsApp and Directions, the menu opens, navigates and closes, and tap targets are at least 44 px. |
 | SEO | Meta tags, canonical URL, location tags, valid structured data that matches the Google listing (and every FAQ is visible), robots.txt, sitemap, share image and icons. |
+| Review helper | The review is written only from the customer's choices, quick taps are all kept, the customer's edited text is what gets copied, and Google's review form opens. |
 | Links | Every in-page link has a matching section, ids are unique, and new-tab links use `rel="noopener"`. |
 
 ```bash

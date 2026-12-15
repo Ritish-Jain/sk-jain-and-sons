@@ -2,6 +2,7 @@ import { Star } from 'lucide-react'
 import FadeContent from '@/components/FadeContent'
 import { business } from '@/business'
 import { SectionHeading } from './shared'
+import ReviewHelper from './ReviewHelper'
 
 function Stars({ className = 'size-4' }: { className?: string }) {
   return (
@@ -38,10 +39,8 @@ export default function Reviews() {
           <a href={business.reviewsUrl} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-maroon/25 bg-white px-5 py-3 text-sm font-semibold text-maroon hover:bg-sand">
             Read all {business.rating.count} reviews on Google
           </a>
-          <a href={business.reviewUrl} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-maroon px-5 py-3 text-sm font-semibold text-cream hover:bg-maroon-deep">
-            <Star className="size-4 fill-gold text-gold" aria-hidden="true" /> Write a review
-          </a>
         </div>
+        <div className="mt-12"><ReviewHelper /></div>
       </div>
     </section>
   )
