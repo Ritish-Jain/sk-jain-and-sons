@@ -4,7 +4,7 @@ import { SectionHeading } from './shared'
 
 export default function Faq() {
   return (
-    <section id="faq" className="bg-sand/60 py-20 md:py-28" aria-labelledby="faq-title">
+    <section id="faq" className="bg-sand/60 py-14 sm:py-20 md:py-28" aria-labelledby="faq-title">
       <div className="mx-auto max-w-3xl px-4 md:px-6">
         <SectionHeading id="faq-title" eyebrow="Questions" title="Good to know before you visit" />
         <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">

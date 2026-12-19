@@ -37,7 +37,7 @@ function EnquiryForm() {
     const msg = `Hello S K Jain & Sons,\nName: ${who}\nEnquiry: ${type}\nInterested in: ${interest}${details ? `\nDetails: ${details}` : ''}`
     window.open(whatsappLink(msg), '_blank', 'noopener')
   }
-  const field = 'mt-1 w-full rounded-xl border border-border bg-cream/50 px-4 py-3 text-base outline-none focus:border-gold focus:ring-2 focus:ring-gold/30'
+  const field = 'mt-1 w-full rounded-xl border border-border bg-cream/50 px-4 py-3 text-base outline-none focus:border-maroon focus:ring-2 focus:ring-maroon/25'
   return (
     <form onSubmit={submit} className="rounded-2xl border border-border bg-white p-6 shadow-sm">
       <h3 className="text-2xl font-semibold text-maroon-deep">Quick enquiry</h3>
@@ -70,7 +70,7 @@ function EnquiryForm() {
 export default function Visit() {
   const status = useShopStatus()
   return (
-    <section id="visit" className="py-20 md:py-28" aria-labelledby="visit-title">
+    <section id="visit" className="py-14 sm:py-20 md:py-28" aria-labelledby="visit-title">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading id="visit-title" eyebrow="Visit us" title="Find us near the Golden Temple" intro={`${business.address.landmark} — ${business.landmarks}.`} />
 
@@ -83,14 +83,14 @@ export default function Visit() {
                 {telLink && (
                   <p className="mt-3 flex gap-3"><Phone className="size-5 shrink-0 text-rani" aria-hidden="true" />
                     <span>
-                      <a href={telLink} className="hover:underline">{formatPhone(business.phone)}</a>
-                      {business.phone2 && <> · <a href={`tel:+${business.phone2}`} className="hover:underline">{formatPhone(business.phone2)}</a></>}
+                      <a href={telLink} className="-my-2 inline-block whitespace-nowrap py-2 hover:underline">{formatPhone(business.phone)}</a>
+                      {business.phone2 && <><span className="hidden sm:inline"> · </span><a href={`tel:+${business.phone2}`} className="-mb-2 mt-2 block w-fit whitespace-nowrap py-2 hover:underline sm:-my-2 sm:inline-block">{formatPhone(business.phone2)}</a></>}
                     </span>
                   </p>
                 )}
                 {whatsappNumber && (
                   <p className="mt-3 flex gap-3"><MessageCircle className="size-5 shrink-0 text-whatsapp" aria-hidden="true" />
-                    <a href={whatsappLink()} target="_blank" rel="noopener" className="hover:underline">WhatsApp {formatPhone(whatsappNumber)}</a>
+                    <a href={whatsappLink()} target="_blank" rel="noopener" className="-my-2 inline-block py-2 hover:underline">WhatsApp {formatPhone(whatsappNumber)}</a>
                   </p>
                 )}
                 <p className="mt-3 pl-8 text-sm text-muted-foreground">Plus code: {business.plusCode}</p>
@@ -127,7 +127,7 @@ export default function Visit() {
                 <WhatsAppButton label="WhatsApp" />
               </div>
               {business.reviewUrl && (
-                <a href={business.reviewUrl} target="_blank" rel="noopener" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-rani hover:underline">
+                <a href={business.reviewUrl} target="_blank" rel="noopener" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-rani hover:underline">
                   <Star className="size-4 fill-gold text-gold" aria-hidden="true" /> Bought from us? Leave a Google review
                 </a>
               )}

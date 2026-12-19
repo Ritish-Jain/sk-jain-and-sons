@@ -5,7 +5,7 @@ import SewnLine from '@/components/SewnLine'
 
 export function Logo({ className, light = false, href = '#top' }: { className?: string; light?: boolean; href?: string }) {
   return (
-    <a href={href} className={cn('flex items-center gap-2.5', className)}>
+    <a href={href} className={cn('flex min-h-11 items-center gap-2.5', className)}>
       <svg viewBox="0 0 40 40" className="size-9 shrink-0" aria-hidden="true">
         <path d="M20 1 L39 20 L20 39 L1 20 Z" fill="#7a1f2b" />
         <path d="M20 6 L34 20 L20 34 L6 20 Z" fill="none" stroke="#e8a33d" strokeWidth="1.5" />
@@ -15,7 +15,7 @@ export function Logo({ className, light = false, href = '#top' }: { className?: 
         <span className={cn('block font-display text-lg font-semibold tracking-tight', light ? 'text-cream' : 'text-maroon')}>
           S K Jain <span className="text-gold">&amp;</span> Sons
         </span>
-        <span className={cn('block text-[10px] uppercase tracking-[0.22em]', light ? 'text-gold-soft' : 'text-muted-foreground')}>
+        <span className={cn('mt-0.5 block whitespace-nowrap text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.18em]', light ? 'text-gold-soft' : 'text-muted-foreground')}>
           Katra Ahluwalia · Amritsar
         </span>
       </span>

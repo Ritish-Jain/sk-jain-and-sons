@@ -101,7 +101,7 @@ export default function ReviewHelper({ autoStart = false, title = 'Shopped with 
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Or write in your own words: English, Hindi or Punjabi"
-        className="mt-1 w-full rounded-xl border border-border bg-cream/50 px-4 py-3 text-base outline-none focus:border-gold focus:ring-2 focus:ring-gold/30"
+        className="mt-1 w-full rounded-xl border border-border bg-cream/50 px-4 py-3 text-base outline-none focus:border-maroon focus:ring-2 focus:ring-maroon/25"
       />
 
       <button

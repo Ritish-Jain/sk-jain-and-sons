@@ -45,7 +45,7 @@ export default function Header() {
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-medium text-ink/80 transition hover:text-maroon">{l.label}</a>
+            <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-sm font-medium text-ink/80 transition hover:text-maroon">{l.label}</a>
           ))}
         </nav>
         <div className="hidden items-center gap-2 lg:flex">

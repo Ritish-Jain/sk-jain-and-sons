@@ -9,7 +9,7 @@ const points = [
 
 export default function About() {
   return (
-    <section id="about" className="py-20 md:py-28" aria-labelledby="about-title">
+    <section id="about" className="py-14 sm:py-20 md:py-28" aria-labelledby="about-title">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 md:px-6 lg:grid-cols-2 lg:items-center">
         <div>
           <SectionHeadingLeft />

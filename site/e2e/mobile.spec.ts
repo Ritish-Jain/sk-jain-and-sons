@@ -66,4 +66,32 @@ test.describe('phone layout', () => {
     )
     expect(small).toEqual([])
   })
+
+  test('footer links are easy to tap', async ({ page }) => {
+    await page.goto('/')
+    const heights = await page.locator('footer li a').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))
+    expect(heights.length).toBeGreaterThan(0)
+    expect(Math.min(...heights)).toBeGreaterThanOrEqual(44)
+  })
+
+  test('the Punjabi greeting and phone numbers stay on one line', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto('/')
+    for (const el of [page.getByText('ਜੀ ਆਇਆਂ ਨੂੰ'), ...(await page.locator('address a[href^="tel:"]').all())]) {
+      const lines = await el.evaluate((e) => {
+        const range = document.createRange()
+        range.selectNodeContents(e)
+        return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size
+      })
+      expect(lines).toBe(1)
+    }
+  })
+
+  test('on a phone held sideways the contact bar does not cover the headline', async ({ page }) => {
+    await page.setViewportSize({ width: 812, height: 375 })
+    await page.goto('/')
+    const headline = (await page.getByRole('heading', { level: 1 }).boundingBox())!
+    const bar = (await page.getByRole('navigation', { name: 'Quick contact' }).boundingBox())!
+    expect(headline.y + headline.height).toBeLessThanOrEqual(bar.y)
+  })
 })

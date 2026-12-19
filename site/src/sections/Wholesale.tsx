@@ -17,7 +17,7 @@ const openDays = business.hours.filter((h) => h.open).length
 export default function Wholesale() {
   const { ref, state } = useSeen<HTMLDivElement>()
   return (
-    <section id="wholesale" className="phulkari relative overflow-hidden py-20 text-cream md:py-28" aria-labelledby="wholesale-title">
+    <section id="wholesale" className="on-dark phulkari relative overflow-hidden py-14 text-cream sm:py-20 md:py-28" aria-labelledby="wholesale-title">
       <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep/95 via-maroon-deep/90 to-maroon-deep/95" aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading
@@ -28,17 +28,17 @@ export default function Wholesale() {
           intro="We make what we sell. That means fresh designs, steady supply and prices that make sense for your shop."
         />
 
-        <dl className="mx-auto mb-14 grid max-w-3xl grid-cols-3 gap-4 text-center">
+        <dl className="mx-auto mb-14 grid max-w-3xl grid-cols-3 gap-2 sm:gap-4 text-center">
           {[
             { n: allRanges.length, label: 'product ranges' },
             { n: openDays, label: 'days a week open' },
             { n: 0, label: 'middlemen', from: 9 },
           ].map((s) => (
-            <div key={s.label} className="rounded-2xl border border-gold/25 bg-white/5 p-4 backdrop-blur">
+            <div key={s.label} className="rounded-2xl border border-gold/25 bg-white/5 px-1.5 py-4 sm:px-4 backdrop-blur">
               <dt className="sr-only">{s.label}</dt>
               <dd>
                 <CountUp to={s.n} from={s.from ?? 0} duration={1.6} className="block font-display text-4xl font-semibold text-gold md:text-5xl" />
-                <span className="mt-1 block text-[10px] uppercase tracking-wider text-cream/70 sm:text-xs sm:tracking-widest">{s.label}</span>
+                <span className="mt-1 block text-[11px] uppercase tracking-wide text-cream/70 sm:text-xs sm:tracking-widest">{s.label}</span>
               </dd>
             </div>
           ))}

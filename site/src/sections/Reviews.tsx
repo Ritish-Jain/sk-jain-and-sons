@@ -52,7 +52,7 @@ export default function Reviews() {
   if (!business.reviews.length) return null
   const arrow = 'grid size-11 place-items-center rounded-full border border-maroon/25 bg-white text-maroon transition hover:bg-sand'
   return (
-    <section id="reviews" className="py-20 md:py-28" aria-labelledby="reviews-title">
+    <section id="reviews" className="py-14 sm:py-20 md:py-28" aria-labelledby="reviews-title">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading
           id="reviews-title"

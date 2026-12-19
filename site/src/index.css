@@ -55,7 +55,9 @@
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-background text-foreground font-sans antialiased; }
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
-  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--color-maroon); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-gold); }
+  nav.on-dark :focus-visible { outline-offset: -4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
