@@ -81,8 +81,6 @@ export const business = {
   /** Optional social links. Empty ones are hidden. */
   social: {
     instagram: 'https://www.instagram.com/swag_nal_style/',
-    /** Laces & embroidery material account */
-    instagramLaces: 'https://www.instagram.com/namah_asr/',
     facebook: '',
     youtube: '',
   },
@@ -162,7 +160,7 @@ export const collections = [
   },
 ].map((c) => ({ ...c, group: 'wear' as const }))
 
-/** Laces & embroidery material range (Instagram: @namah_asr) */
+/** Laces & embroidery material range */
 export const materials = [
   {
     slug: 'laces',
@@ -227,7 +225,7 @@ export const faqs = [
   },
   {
     q: 'Do you sell laces and embroidery material for boutiques and tailors?',
-    a: 'Yes — laces, borders, zari and embroidery threads, beads and tilla, in retail and wholesale quantities. See our latest stock on Instagram @namah_asr or ask on WhatsApp.',
+    a: 'Yes — laces, borders, zari and embroidery threads, beads and tilla, in retail and wholesale quantities. See our latest stock on Instagram @swag_nal_style or ask on WhatsApp.',
   },
   {
     q: 'What is your phone number?',

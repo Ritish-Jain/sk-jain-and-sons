@@ -14,7 +14,7 @@ function useYear() {
 
 export default function Footer() {
   const year = useYear()
-  const labels: Record<string, string> = { instagram: 'Instagram', instagramLaces: 'Instagram (laces)', facebook: 'Facebook', youtube: 'YouTube' }
+  const labels: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' }
   const social = Object.entries(business.social).filter(([, v]) => v)
   return (
     <footer className="bg-maroon-deep pb-28 pt-16 text-cream/80 lg:pb-10">

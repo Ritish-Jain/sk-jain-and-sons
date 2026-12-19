@@ -57,9 +57,9 @@ export default function Collections() {
           <h3 className="flex items-center gap-3 font-display text-2xl font-semibold text-maroon">
             <span className="size-2.5 rotate-45 bg-gold" aria-hidden="true" /> Laces &amp; embroidery material
           </h3>
-          {business.social.instagramLaces && (
-            <a href={business.social.instagramLaces} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-sm font-semibold text-rani hover:underline">
-              <InstagramIcon className="size-4" /> See latest stock on @namah_asr
+          {business.social.instagram && (
+            <a href={business.social.instagram} target="_blank" rel="noopener" className="inline-flex items-center gap-2 text-sm font-semibold text-rani hover:underline">
+              <InstagramIcon className="size-4" /> See latest stock on @swag_nal_style
             </a>
           )}
         </div>
