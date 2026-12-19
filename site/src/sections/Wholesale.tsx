@@ -1,6 +1,7 @@
 import { MessageSquareText, Images, PackageCheck, Store } from 'lucide-react'
 import CountUp from '@/components/CountUp'
-import FadeContent from '@/components/FadeContent'
+import type { CSSProperties } from 'react'
+import SewnLine, { useSeen } from '@/components/SewnLine'
 import { business, allRanges } from '@/business'
 import { SectionHeading, WhatsAppButton } from './shared'
 
@@ -14,6 +15,7 @@ const steps = [
 const openDays = business.hours.filter((h) => h.open).length
 
 export default function Wholesale() {
+  const { ref, state } = useSeen<HTMLDivElement>()
   return (
     <section id="wholesale" className="phulkari relative overflow-hidden py-20 text-cream md:py-28" aria-labelledby="wholesale-title">
       <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep/95 via-maroon-deep/90 to-maroon-deep/95" aria-hidden="true" />
@@ -42,18 +44,19 @@ export default function Wholesale() {
           ))}
         </dl>
 
-        <FadeContent stagger={0.1} className="grid gap-4 md:grid-cols-4">
+        <SewnLine className="mb-4 hidden w-full [--sew:1.5s] md:block" />
+        <div ref={ref} data-seen={state} className="grid gap-4 md:grid-cols-4">
           {steps.map((s, i) => (
-            <div key={s.title} className="rounded-2xl border border-cream/10 bg-white/5 p-6 backdrop-blur">
+            <div key={s.title} style={{ '--i': i } as CSSProperties} className="sewn-step rounded-2xl border p-6">
               <div className="mb-4 flex items-center justify-between">
                 <s.icon className="size-7 text-gold" aria-hidden="true" />
-                <span className="font-display text-3xl text-cream/20">0{i + 1}</span>
+                <span className="font-display text-3xl text-gold">{i + 1}</span>
               </div>
               <h3 className="text-lg font-semibold">{s.title}</h3>
               <p className="mt-2 text-sm text-cream/75">{s.text}</p>
             </div>
           ))}
-        </FadeContent>
+        </div>
 
         <div className="mt-12 flex justify-center">
           <WhatsAppButton label="Send a wholesale enquiry" message="Hello S K Jain & Sons, I'd like to place a wholesale enquiry. My shop / city: " />

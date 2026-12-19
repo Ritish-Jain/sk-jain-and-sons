@@ -1,11 +1,14 @@
-import { Clock, MapPin, Factory, Sparkles, Star } from 'lucide-react'
+import { useState } from 'react'
+import { Clock, MapPin, Factory, Shuffle, Sparkles, Star } from 'lucide-react'
 import BlurText from '@/components/BlurText'
 import ShinyText from '@/components/ShinyText'
 import CircularText from '@/components/CircularText'
+import Phulkari from '@/components/Phulkari'
 import { business, allRanges, hoursSummary } from '@/business'
 import { CallButton, DirectionsButton, WhatsAppButton } from './shared'
 
 export default function Hero() {
+  const [pattern, setPattern] = useState(0)
   return (
     <section id="top" className="phulkari-soft relative overflow-hidden pt-24 md:pt-32" aria-labelledby="hero-title">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_0%,rgba(232,163,61,0.22),transparent_45%),radial-gradient(circle_at_0%_60%,rgba(194,24,91,0.10),transparent_40%)]" aria-hidden="true" />
@@ -55,9 +58,17 @@ export default function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md">
-          <div className="phulkari relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-maroon/30 ring-1 ring-gold/40">
-            <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep via-maroon-deep/30 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 text-cream">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#6b1722] shadow-2xl shadow-maroon/30 ring-1 ring-gold/40">
+            <noscript><div className="phulkari absolute inset-0" /></noscript>
+            <Phulkari pattern={pattern} needle className="absolute inset-0 size-full" />
+            <button
+              type="button"
+              onClick={() => setPattern((p) => p + 1)}
+              className="absolute right-4 top-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-4 text-sm font-semibold text-maroon shadow-lg transition hover:bg-white active:scale-95"
+            >
+              <Shuffle className="size-4" aria-hidden="true" /> Sew a new pattern
+            </button>
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-maroon-deep from-75% to-transparent px-6 pb-6 pt-20 text-cream">
               <p className="font-pa text-sm text-gold-soft" lang="pa">ਫੁਲਕਾਰੀ · ਪੰਜਾਬੀ ਸੂਟ · ਜ਼ਰੀ · ਲੇਸ</p>
               <p className="mt-1 font-display text-2xl font-semibold">{allRanges.length} ranges under one roof</p>
               <div className="mt-4 flex flex-wrap gap-2">

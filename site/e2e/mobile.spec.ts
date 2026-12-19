@@ -9,6 +9,21 @@ test.describe('phone layout', () => {
     expect(overflow).toBeLessThanOrEqual(0)
   })
 
+  test('still nothing scrolls sideways after every sewing animation has played', async ({ page }) => {
+    await page.goto('/')
+    const lines = page.locator('.sewn-line:visible')
+    for (let i = 0; i < (await lines.count()); i++) {
+      await lines.nth(i).scrollIntoViewIfNeeded()
+      await expect(lines.nth(i)).toHaveAttribute('data-sewn', 'seen')
+    }
+    // wait for the needles themselves, not a fixed time
+    await page.evaluate(() => Promise.all(
+      document.getAnimations().filter((a) => a instanceof CSSAnimation && a.animationName === 'sew-needle').map((a) => a.finished),
+    ))
+    const width = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect(width).toBeLessThanOrEqual(page.viewportSize()!.width)
+  })
+
   test('bottom contact bar has Call, WhatsApp and Directions', async ({ page }) => {
     await page.goto('/')
     const bar = page.getByRole('navigation', { name: 'Quick contact' })

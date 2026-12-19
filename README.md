@@ -87,6 +87,7 @@ All of Google's structured data on the page is valid.
 - Name, address and phone are identical to the Google Business Profile, as local ranking needs.
 
 **Design**
+- **The site embroiders itself.** A needle sews a phulkari pattern across the hero, stitch by stitch, and the silk glints as the pointer (or the scroll, on a phone) moves. "Sew a new pattern" starts another design, every product card has its own cloth, and a running stitch is sewn under each heading. It is drawn on canvas in [`Phulkari.tsx`](site/src/components/Phulkari.tsx) with no images, does nothing while idle, and shows the finished cloth straight away for visitors who ask for reduced motion.
 - A brand palette taken from phulkari embroidery: maroon, marigold gold and rani pink on a warm cream background. The diamond motif is drawn with pure CSS and SVG, with no image downloads.
 - Fraunces (display serif) and Geist (body) fonts are self-hosted, with no Google Fonts requests. Noto Sans Gurmukhi is used for the Punjabi text (ਜੀ ਆਇਆਂ ਨੂੰ, ਫੁਲਕਾਰੀ…).
 - Animations use [React Bits](https://reactbits.dev): BlurText, ShinyText, CircularText, ScrollVelocity, SpotlightCard, CountUp and FadeContent. All of them respect the system "reduce motion" setting.
@@ -103,7 +104,7 @@ All of Google's structured data on the page is valid.
 
 ## Testing
 
-**35 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
+**42 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
 
 | Area | What's checked |
 |---|---|
@@ -114,6 +115,7 @@ All of Google's structured data on the page is valid.
 | Phone layout | Nothing scrolls sideways, the contact bar has Call, WhatsApp and Directions, the menu opens, navigates and closes, and tap targets are at least 44 px. |
 | SEO | Meta tags, canonical URL, location tags, valid structured data that matches the Google listing (and every FAQ is visible), robots.txt, sitemap, share image and icons. |
 | Review helper | Reviews follow the customer's choices, a review is written even with nothing tapped, Hinglish and Punjabi mix use only English letters, quick taps are all kept, the edited text is what gets copied, and Google's review form opens. The /auto-review link opens with a review ready and is hidden from search. |
+| Embroidery | The cloth is sewn, the button sews a different pattern, reduced motion shows the finished cloth at once, and the needles never make a phone page scroll sideways. |
 | Links | Every in-page link has a matching section, ids are unique, and new-tab links use `rel="noopener"`. |
 
 ```bash

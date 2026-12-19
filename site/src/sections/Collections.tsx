@@ -1,19 +1,20 @@
 import { ArrowUpRight } from 'lucide-react'
 import SpotlightCard from '@/components/SpotlightCard'
+import Phulkari from '@/components/Phulkari'
 import FadeContent from '@/components/FadeContent'
 import { business, collections, materials, whatsappLink } from '@/business'
 import { InstagramIcon, SectionHeading } from './shared'
 
 type Range = (typeof collections)[number] | (typeof materials)[number]
 
-function RangeCard({ c }: { c: Range }) {
+function RangeCard({ c, i }: { c: Range; i: number }) {
   const link = whatsappLink(`Hello S K Jain & Sons, please share your latest ${c.name} designs.`)
   return (
     <SpotlightCard theme="light" spotlightColor="rgba(232, 163, 61, 0.28)" className="!rounded-2xl !border-border !bg-white !p-0">
       <article id={c.slug} className="flex h-full flex-col">
-        <div className={`phulkari relative h-28 overflow-hidden rounded-t-2xl bg-gradient-to-br ${c.tone}`}>
-          <div className={`absolute inset-0 bg-gradient-to-br ${c.tone} opacity-80`} />
-          <span lang="pa" className="absolute bottom-3 left-4 font-pa text-xl text-cream/95">{c.pa}</span>
+        <div className={`relative h-32 overflow-hidden rounded-t-2xl bg-gradient-to-br ${c.tone}`}>
+          <Phulkari pattern={i + 1} cell={8} duration={1300} className="absolute inset-0 size-full" />
+          <span lang="pa" className="absolute bottom-3 left-3 rounded-md bg-maroon-deep px-2.5 py-1 font-pa text-lg leading-snug text-cream">{c.pa}</span>
         </div>
         <div className="flex flex-1 flex-col p-5">
           <h4 className="font-display text-xl font-semibold text-maroon-deep">{c.name}</h4>
@@ -49,7 +50,7 @@ export default function Collections() {
           <span className="size-2.5 rotate-45 bg-gold" aria-hidden="true" /> Ethnic wear
         </h3>
         <FadeContent stagger={0.08} duration={700} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {collections.map((c) => <RangeCard key={c.slug} c={c} />)}
+          {collections.map((c, i) => <RangeCard key={c.slug} c={c} i={i} />)}
         </FadeContent>
 
         <div id="embroidery-material" className="mb-5 mt-16 flex flex-wrap items-end justify-between gap-3">
@@ -63,7 +64,7 @@ export default function Collections() {
           )}
         </div>
         <FadeContent stagger={0.08} duration={700} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {materials.map((c) => <RangeCard key={c.slug} c={c} />)}
+          {materials.map((c, i) => <RangeCard key={c.slug} c={c} i={i + collections.length} />)}
         </FadeContent>
       </div>
     </section>

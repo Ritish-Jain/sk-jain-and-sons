@@ -43,7 +43,7 @@ export default function About() {
 
 function SectionHeadingLeft() {
   return (
-    <div className="[&>div]:mx-0 [&>div]:text-left [&>div]:mb-6">
+    <div className="[&>div]:mx-0 [&>div]:text-left [&>div]:mb-6 [&_.sewn-line]:mx-0">
       <SectionHeading id="about-title" eyebrow="About us" title="A family of makers in the heart of Amritsar" />
     </div>
   )

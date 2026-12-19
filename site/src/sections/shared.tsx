@@ -1,6 +1,7 @@
 import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import { directionsLink, telLink, whatsappLink } from '@/business'
 import { cn } from '@/lib/utils'
+import SewnLine from '@/components/SewnLine'
 
 export function Logo({ className, light = false, href = '#top' }: { className?: string; light?: boolean; href?: string }) {
   return (
@@ -27,6 +28,7 @@ export function SectionHeading({ eyebrow, title, intro, light = false, id }: { e
     <div className="mx-auto mb-10 max-w-2xl text-center md:mb-14">
       <p className={cn('mb-3 text-xs font-semibold uppercase tracking-[0.25em]', light ? 'text-gold' : 'text-rani')}>{eyebrow}</p>
       <h2 id={id} className={cn('text-balance text-3xl font-semibold md:text-5xl', light ? 'text-cream' : 'text-maroon-deep')}>{title}</h2>
+      <SewnLine className="mx-auto mt-5 w-[145px]" />
       {intro && <p className={cn('mt-4 text-balance text-base md:text-lg', light ? 'text-cream/80' : 'text-muted-foreground')}>{intro}</p>}
     </div>
   )
