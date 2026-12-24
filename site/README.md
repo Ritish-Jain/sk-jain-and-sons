@@ -1,7 +1,8 @@
 # Updating the S K Jain & Sons website
 
-Everything the website says comes from one file: **`src/business.ts`**.
-Change it, then publish (see below). The page, the Google search information and the sitemap all update together.
+Almost everything the website says comes from one file: **`src/business.ts`**.
+Change it, then publish (see below). The page, the Google structured data and the sitemap all update together.
+The page title and descriptions (what Google and shared links show) are typed by hand in **`index.html`**: if your hours or phone change, update those too.
 
 ## Common changes
 
@@ -13,7 +14,6 @@ Change it, then publish (see below). The page, the Google search information and
 | Google rating and reviews | `rating`, `reviews` (copy the review text exactly as it appears on Google) |
 | Products | `collections` (ethnic wear) and `materials` (laces & embroidery) |
 | Questions and answers | `faqs` |
-| Search keywords | `seoKeywords` |
 | Instagram / Facebook | `social` |
 
 **Keep the name, address and phone exactly the same as on your Google Business Profile.** Google trusts the shop more when they match everywhere.

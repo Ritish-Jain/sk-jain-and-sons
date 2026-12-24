@@ -1,8 +1,9 @@
 /**
  * ─────────────────────────────────────────────────────────────
  *  SK JAIN & SONS — every business fact on the website lives here.
- *  Edit this one file and rebuild; the page, the SEO tags, the
- *  Google structured data and the sitemap all update together.
+ *  Edit this one file and rebuild; the page, the Google structured
+ *  data and the sitemap all update together. The page title and
+ *  descriptions are typed by hand in index.html: update those too.
  *
  *  Fields marked TODO were not public on the listing we found.
  *  Fill them in (they should match your Google Business Profile
@@ -237,31 +238,6 @@ export const faqs = [
   },
 ]
 
-/** Search phrases this page targets (used in meta keywords + structured data). */
-export const seoKeywords = [
-  // brand
-  'S K Jain and Sons', 'SK Jain and Sons Amritsar', 'S K Jain & Sons Katra Ahluwalia', 'S.K. Jain & Sons', 'SK Jain suits Amritsar',
-  // location intent
-  'suit shop near Golden Temple', 'Punjabi suit shop near Golden Temple', 'clothes shop near Golden Temple Amritsar',
-  'shopping near Golden Temple', 'shopping near Jallianwala Bagh', 'Katra Ahluwalia suits', 'Katra Ahluwalia market',
-  'Bazar Bikaneria Amritsar', 'Jalebi Wala Chowk Amritsar', 'Amritsar shopping open late', 'shop open till 11:30 PM Amritsar',
-  'Amritsar market open Sunday', 'Golden Temple market shopping',
-  // ethnic wear
-  'Punjabi suits Amritsar', 'Amritsari suits', 'salwar suits Amritsar', 'ladies suits Amritsar',
-  'readymade suits Amritsar', 'unstitched suits Amritsar', 'suit material Amritsar', 'dress material Amritsar',
-  'woollen suits Amritsar', 'woolen Punjabi suits', 'winter suits Amritsar', 'phulkari dupatta Amritsar', 'phulkari suits Amritsar',
-  'phulkari Amritsar', 'kurtis Amritsar', 'kurti wholesale Amritsar', 'palazzo suits Amritsar', 'anarkali suits Amritsar',
-  'designer suits Amritsar', 'wedding suits Amritsar', 'dupatta shop Amritsar', 'designer clothing store Amritsar', 'women clothing store Amritsar',
-  // wholesale
-  'ladies suits wholesale Amritsar', 'suits wholesaler Amritsar', 'Punjabi suit manufacturer Amritsar', 'wholesale suits near Golden Temple',
-  // embroidery material
-  'laces Amritsar', 'lace shop Amritsar', 'zari thread Amritsar', 'embroidery thread wholesale Amritsar', 'phulkari thread',
-  'tilla work material', 'beads for embroidery Amritsar', 'embroidery material Amritsar',
-  // Hindi / Punjabi
-  'पंजाबी सूट अमृतसर', 'फुलकारी दुपट्टा अमृतसर', 'ऊनी सूट अमृतसर', 'लेडीज सूट होलसेल अमृतसर', 'स्वर्ण मंदिर के पास सूट की दुकान',
-  'ਪੰਜਾਬੀ ਸੂਟ ਅੰਮ੍ਰਿਤਸਰ', 'ਫੁਲਕਾਰੀ ਦੁਪੱਟਾ', 'ਦਰਬਾਰ ਸਾਹਿਬ ਨੇੜੇ ਸੂਟ',
-]
-
 /* ── derived helpers ─────────────────────────────────────────── */
 
 export const fullAddress = `${business.address.street}, ${business.address.city}, ${business.address.region} ${business.address.postalCode}`
@@ -329,7 +305,6 @@ export function structuredData() {
     geo: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
     currenciesAccepted: 'INR',
     slogan: business.tagline,
-    keywords: seoKeywords.join(', '),
     priceRange: '₹',
     amenityFeature: business.attributes.map((a) => ({ '@type': 'LocationFeatureSpecification', name: a, value: true })),
     openingHoursSpecification: [

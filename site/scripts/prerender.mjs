@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const ssr = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href)
-const { business, structuredData, render, seoKeywords } = ssr
+const { business, structuredData, render } = ssr
 const site = (process.env.SITE_URL || business.siteUrl).replace(/\/$/, '')
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -19,7 +19,6 @@ html = html
   .replace('<!--app-->', render())
   .replace('<!--structured-data-->', jsonLd)
   .replaceAll('%SITE_URL%', site)
-  .replace('%KEYWORDS%', seoKeywords.join(', ').replace(/&/g, '&amp;').replace(/"/g, '&quot;'))
 fs.writeFileSync(path.join(dist, 'index.html'), html)
 
 // /auto-review: the review link the shop sends to customers. Kept out of search results.
@@ -31,7 +30,6 @@ const autoReview = template
   .replace(/<meta name="robots" content="[^"]*"/, '<meta name="robots" content="noindex, follow"')
   .replaceAll('"%SITE_URL%/"', `"${site}/auto-review"`)
   .replaceAll('%SITE_URL%', site)
-  .replace('%KEYWORDS%', '')
 // served at /auto-review (vercel.json cleanUrls; vite preview does the same)
 fs.writeFileSync(path.join(dist, 'auto-review.html'), autoReview)
 

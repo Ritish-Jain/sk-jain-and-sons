@@ -136,13 +136,13 @@ BASE_URL=https://sk-jain-and-sons.vercel.app npx playwright test   # same tests 
 site/
 ├── src/
 │   ├── business.ts        ← every business fact: name, phones, hours, ranges, FAQs, reviews,
-│   │                        SEO keywords, plus the schema.org generator
+│   │                        plus the schema.org generator
 │   ├── sections/          ← Header, Hero, Marquee, Collections, Wholesale, About, Gallery,
 │   │                        Reviews, Faq, Visit (map + enquiry form), Footer, MobileBar
 │   ├── components/        ← React Bits animation components (copied in, editable)
 │   ├── entry-server.tsx   ← server render entry used at build time
 │   └── main.tsx           ← hydrates the pre-rendered HTML
-├── scripts/prerender.mjs  ← injects HTML, JSON-LD, keywords, canonical URL; writes sitemap/robots
+├── scripts/prerender.mjs  ← injects HTML, JSON-LD, canonical URL; writes sitemap/robots
 ├── e2e/                   ← Playwright end-to-end tests (desktop + phone)
 └── public/                ← favicon, app icons, share image, web manifest
 ```
