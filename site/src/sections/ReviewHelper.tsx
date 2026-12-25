@@ -1,8 +1,8 @@
-import { useEffect, useId, useState } from 'react'
-import { Check, Copy, ExternalLink, Sparkles, Star } from 'lucide-react'
+import { useId, useState } from 'react'
+import { Check, Copy, ExternalLink, Lightbulb, Star } from 'lucide-react'
 import { allRanges, business } from '@/business'
 import { cn } from '@/lib/utils'
-import { buildDraft, highlights, styles, type Style } from './reviewText'
+import { highlights, ideasFor } from './reviewText'
 
 function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
   return (
@@ -23,24 +23,19 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
 
 const toggle = (xs: string[], x: string) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x])
 
-export default function ReviewHelper({ autoStart = false, title = 'Shopped with us? Write a review', level = 'h3' }: { autoStart?: boolean; title?: string; level?: 'h1' | 'h3' }) {
+/**
+ * Helps a customer write a Google review in their own words. It suggests what to think
+ * about, but never writes the review, never picks stars and never asks how happy they
+ * were first (so every customer gets the same path to Google).
+ */
+export default function ReviewHelper({ title = 'Shopped with us? Write a review', level = 'h3' }: { title?: string; level?: 'h1' | 'h3' }) {
   const [bought, setBought] = useState<string[]>([])
   const [liked, setLiked] = useState<string[]>([])
-  const [style, setStyle] = useState<Style | 'any'>('any')
   const [text, setText] = useState('')
   const [status, setStatus] = useState('')
   const textId = useId()
   const Heading = level
-
-  // On the shareable /auto-review link the review is ready as soon as the page opens.
-  useEffect(() => {
-    if (autoStart) setText(buildDraft([], [], 'any'))
-  }, [autoStart])
-
-  const write = () => {
-    setText(buildDraft(bought, liked, style))
-    setStatus('')
-  }
+  const ideas = ideasFor(bought, liked)
 
   const copyAndOpen = () => {
     const review = text.trim()
@@ -53,8 +48,13 @@ export default function ReviewHelper({ autoStart = false, title = 'Shopped with 
     )
   }
 
-  const choices = (
-    <>
+  return (
+    <div className="rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8">
+      <Heading className="text-2xl font-semibold text-maroon-deep md:text-3xl">{title}</Heading>
+      <p className="mt-2 max-w-2xl text-muted-foreground">
+        Not sure what to write? Tap what you bought and what stood out, and we’ll suggest a few things you could mention. The review itself is yours: write it in your own words, in English, Hindi or Punjabi.
+      </p>
+
       <fieldset className="mt-6">
         <legend className="text-sm font-semibold uppercase tracking-widest text-rani">What did you buy?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -65,7 +65,7 @@ export default function ReviewHelper({ autoStart = false, title = 'Shopped with 
       </fieldset>
 
       <fieldset className="mt-6">
-        <legend className="text-sm font-semibold uppercase tracking-widest text-rani">What did you like?</legend>
+        <legend className="text-sm font-semibold uppercase tracking-widest text-rani">What stood out?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {highlights.map((h) => (
             <Chip key={h.label} on={liked.includes(h.label)} onClick={() => setLiked((l) => toggle(l, h.label))}>{h.label}</Chip>
@@ -73,34 +73,24 @@ export default function ReviewHelper({ autoStart = false, title = 'Shopped with 
         </div>
       </fieldset>
 
-      <fieldset className="mt-6">
-        <legend className="text-sm font-semibold uppercase tracking-widest text-rani">Language</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {styles.map((s) => (
-            <Chip key={s.id} on={style === s.id} onClick={() => setStyle(s.id)}>{s.label}</Chip>
-          ))}
+      {ideas.length > 0 && (
+        <div className="mt-6 rounded-xl bg-sand/70 p-4">
+          <p className="flex items-center gap-2 text-sm font-semibold text-maroon-deep">
+            <Lightbulb className="size-4 text-gold" aria-hidden="true" /> Things you could mention
+          </p>
+          <ul aria-label="Things you could mention" className="mt-2 list-disc space-y-1 pl-6 text-sm text-ink/85">
+            {ideas.map((i) => <li key={i}>{i}</li>)}
+          </ul>
         </div>
-      </fieldset>
+      )}
 
-      <button
-        type="button"
-        onClick={write}
-        className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 font-semibold text-maroon-deep transition hover:bg-gold-soft"
-      >
-        <Sparkles className="size-4" aria-hidden="true" /> {text ? 'Write it differently' : 'Write my review'}
-      </button>
-
-    </>
-  )
-  const editor = (
-    <>
-      <label htmlFor={textId} className="mt-6 block text-sm font-medium">Your review (edit as you like)</label>
+      <label htmlFor={textId} className="mt-6 block text-sm font-medium">Your review</label>
       <textarea
         id={textId}
         rows={4}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Or write in your own words: English, Hindi or Punjabi"
+        placeholder="Write about your own visit, in English, Hindi or Punjabi"
         className="mt-1 w-full rounded-xl border border-border bg-cream/50 px-4 py-3 text-base outline-none focus:border-maroon focus:ring-2 focus:ring-maroon/25"
       />
 
@@ -114,28 +104,6 @@ export default function ReviewHelper({ autoStart = false, title = 'Shopped with 
         <ExternalLink className="size-4" aria-hidden="true" />
       </button>
       <p role="status" className="mt-3 min-h-6 text-sm font-semibold text-[#0f5f30]">{status}</p>
-    </>
-  )
-
-  return (
-    <div className="rounded-2xl border border-border bg-white p-6 shadow-sm md:p-8">
-      <Heading className="text-2xl font-semibold text-maroon-deep md:text-3xl">{title}</Heading>
-      <p className="mt-2 max-w-2xl text-muted-foreground">
-        {autoStart ? 'Your review is ready below. Change anything you want, then tap the button to post it on Google.' : 'Don’t know what to write? We’ll write it for you. Tap what you bought and liked to make it yours, change anything you want, then post it on Google.'}
-      </p>
-
-      {autoStart ? (
-        <>
-          {editor}
-          <h2 className="mt-8 border-t border-border pt-6 font-sans text-base font-semibold text-maroon-deep">Want to change it? Tap what you bought and liked, then “Write it differently”.</h2>
-          {choices}
-        </>
-      ) : (
-        <>
-          {choices}
-          {editor}
-        </>
-      )}
       <p className="mt-1 text-xs text-muted-foreground">You post the review from your own Google account and choose the stars there.</p>
     </div>
   )

@@ -1,3 +1,5 @@
+import type { ServicePage } from './servicePages'
+
 /**
  * ─────────────────────────────────────────────────────────────
  *  SK JAIN & SONS — every business fact on the website lives here.
@@ -353,4 +355,49 @@ export function structuredData() {
     inLanguage: 'en-IN',
   }
   return [store, faq, website]
+}
+
+/** schema.org data for an inner service page: the service, its breadcrumb and its own FAQs. */
+export function servicePageData(page: ServicePage) {
+  const url = `${business.siteUrl}/${page.slug}`
+  const provider = {
+    '@type': 'ClothingStore',
+    '@id': `${business.siteUrl}/#store`,
+    name: business.name,
+    url: business.siteUrl,
+    telephone: `+${business.googlePhone || business.phone}`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: business.address.street,
+      addressLocality: business.address.city,
+      addressRegion: business.address.region,
+      postalCode: business.address.postalCode,
+      addressCountry: business.address.country,
+    },
+  }
+  const service = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: page.h1,
+    serviceType: page.serviceType,
+    description: page.description,
+    url,
+    provider,
+    areaServed: { '@type': 'City', name: 'Amritsar' },
+  }
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${business.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: page.name, item: url },
+    ],
+  }
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
+  return [service, breadcrumb, faq]
 }

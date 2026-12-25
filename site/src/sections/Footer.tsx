@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { allRanges, business, formatPhone, fullAddress, hoursSummary, whatsappLink, whatsappNumber } from '@/business'
+import { servicePages } from '@/servicePages'
 import { Logo } from './shared'
 
 declare const __BUILD_YEAR__: number
@@ -12,7 +13,8 @@ function useYear() {
   return year
 }
 
-export default function Footer() {
+export default function Footer({ home = true }: { home?: boolean }) {
+  const base = home ? '' : '/'
   const year = useYear()
   const labels: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' }
   const social = Object.entries(business.social).filter(([, v]) => v)
@@ -20,13 +22,17 @@ export default function Footer() {
     <footer className="on-dark bg-maroon-deep pb-28 pt-16 text-cream/80 lg:pb-10">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-3 md:px-6">
         <div>
-          <Logo light />
+          <Logo light href={home ? '#top' : '/'} />
           <p className="mt-4 text-sm">{business.description}</p>
         </div>
         <div>
           <h2 className="font-sans text-sm font-semibold uppercase tracking-widest text-gold">What we sell</h2>
           <ul className="mt-2 grid grid-cols-2 gap-x-4 text-sm">
-            {allRanges.map((c) => <li key={c.slug}><a href={`#${c.slug}`} className="flex min-h-11 items-center hover:text-cream md:min-h-8">{c.name}</a></li>)}
+            {allRanges.map((c) => <li key={c.slug}><a href={`${base}#${c.slug}`} className="flex min-h-11 items-center hover:text-cream md:min-h-8">{c.name}</a></li>)}
+          </ul>
+          <h2 className="mt-6 font-sans text-sm font-semibold uppercase tracking-widest text-gold">More about</h2>
+          <ul className="mt-2 grid grid-cols-2 gap-x-4 text-sm">
+            {servicePages.map((p) => <li key={p.slug}><a href={`/${p.slug}`} className="flex min-h-11 items-center hover:text-cream md:min-h-8">{p.linkText}</a></li>)}
           </ul>
         </div>
         <div className="text-sm">

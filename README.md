@@ -75,15 +75,16 @@ All of Google's structured data on the page is valid.
 - An enquiry form that opens WhatsApp with the customer's name, product and quantity already written. It needs no backend or inbox.
 - Each product card has an "Ask on WhatsApp" link that names that range in the message.
 - A wholesale section with a clear four-step ordering process for shopkeepers and boutiques.
-- A **Google review helper** for customers who want to leave a review but don't know what to write. It writes one for them in English, Hinglish or a Punjabi mix (always in English letters), built from what they tap: what they bought and what they liked. They can edit it, then one tap copies it and opens the shop's Google review form, where they choose the stars, paste and post from their own account.
-- **[/auto-review](https://sk-jain-and-sons.vercel.app/auto-review)**: a link the shop sends customers on WhatsApp after a sale. It opens with a review already written, ready to edit and post. The page is kept out of search results.
+- A **Google review helper** for customers who want to leave a review but don't know what to write. They tap what they bought and what stood out, and it suggests a few questions to think about ("How did the fabric feel?"). It never writes the review, never picks stars and never asks how happy they were first, so it stays within Google's rules on fake engagement and review gating. One tap copies what they wrote and opens the shop's Google review form, where they choose the stars and post from their own account.
+- **[/auto-review](https://sk-jain-and-sons.vercel.app/auto-review)**: a link the shop sends customers on WhatsApp after a sale. It opens the same helper with an empty review box. The page is kept out of search results.
 
 **Local SEO**
 - **Pre-rendered HTML**: the React app is rendered to static HTML at build time and then hydrated, so Google and WhatsApp/Facebook link previews see all the content without running JavaScript.
 - **Google structured data** (schema.org): `ClothingStore` with address, coordinates, opening hours, phone numbers, product catalogue and links to the Maps and Instagram profiles; `FAQPage` with nine questions; `WebSite` with the name variants people search for.
 - Title, description, Open Graph and Twitter tags, a canonical URL, location meta tags, and a 1200×630 share image.
 - About 60 target search phrases in English, Hindi and Punjabi, kept in one list in the code.
-- An auto-generated `sitemap.xml` and `robots.txt`.
+- **Service pages** for the main ranges: [/phulkari](https://sk-jain-and-sons.vercel.app/phulkari), [/wholesale](https://sk-jain-and-sons.vercel.app/wholesale) and [/laces-and-zari](https://sk-jain-and-sons.vercel.app/laces-and-zari). Each is pre-rendered with its own title, description, canonical URL, `Service` + `BreadcrumbList` + `FAQPage` structured data, and is linked from the home page. The content lives in [`servicePages.ts`](site/src/servicePages.ts).
+- An auto-generated `sitemap.xml` (home page plus service pages) and `robots.txt`.
 - Name, address and phone are identical to the Google Business Profile, as local ranking needs.
 
 **Design**
@@ -104,7 +105,7 @@ All of Google's structured data on the page is valid.
 
 ## Testing
 
-**42 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
+**61 end-to-end tests** written with [Playwright](https://playwright.dev) run against the real production build (pre-rendered HTML plus hydration) in Chrome, at **desktop and phone (Pixel 7) sizes**. GitHub Actions runs them on every push.
 
 | Area | What's checked |
 |---|---|
@@ -114,7 +115,8 @@ All of Google's structured data on the page is valid.
 | Accessibility | [axe-core](https://github.com/dequelabs/axe-core) finds no WCAG 2.2 AA violations, the skip link comes first in keyboard order, and the phone menu closes with Escape. |
 | Phone layout | Nothing scrolls sideways, the contact bar has Call, WhatsApp and Directions, the menu opens, navigates and closes, and tap targets are at least 44 px. |
 | SEO | Meta tags, canonical URL, location tags, valid structured data that matches the Google listing (and every FAQ is visible), robots.txt, sitemap, share image and icons. |
-| Review helper | Reviews follow the customer's choices, a review is written even with nothing tapped, Hinglish and Punjabi mix use only English letters, quick taps are all kept, the edited text is what gets copied, and Google's review form opens. The /auto-review link opens with a review ready and is hidden from search. |
+| Review helper | Taps only suggest questions and never fill in the review box (on the page or on /auto-review, even after hydration), unticking removes a suggestion, quick taps are all kept, the customer's own text is what gets copied, there is no star picker, and Google's review form opens. /auto-review is hidden from search. |
+| Service pages | Each page is pre-rendered with its own title, description and canonical URL, works without JavaScript, has valid Service, breadcrumb and FAQ data (every FAQ visible), correct Call and WhatsApp links, links back to the home page sections, and no WCAG 2.2 AA violations. The home page links to all of them and they are all in the sitemap. |
 | Embroidery | The cloth is sewn, the button sews a different pattern, reduced motion shows the finished cloth at once, and the needles never make a phone page scroll sideways. |
 | Links | Every in-page link has a matching section, ids are unique, and new-tab links use `rel="noopener"`. |
 
