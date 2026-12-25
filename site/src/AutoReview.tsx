@@ -2,7 +2,7 @@ import { business } from './business'
 import ReviewHelper from './sections/ReviewHelper'
 import { Logo } from './sections/shared'
 
-/** /auto-review: the link the shop sends customers after a sale. Opens with a review already written. */
+/** /auto-review: the link the shop sends customers after a sale. Helps them review on Google in their own words. */
 export default function AutoReview() {
   return (
     <>
@@ -14,7 +14,7 @@ export default function AutoReview() {
       </header>
       <main className="phulkari-soft min-h-dvh py-8 md:py-14">
         <div className="mx-auto max-w-3xl px-4 md:px-6">
-          <ReviewHelper autoStart level="h1" title={`Thank you for shopping with ${business.name}!`} />
+          <ReviewHelper level="h1" title={`Thank you for shopping with ${business.name}!`} />
           <p className="mt-6 text-center text-sm text-muted-foreground">
             {business.name} · Katra Ahluwalia, near the Golden Temple, Amritsar
           </p>

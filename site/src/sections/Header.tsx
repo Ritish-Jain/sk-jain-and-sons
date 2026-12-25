@@ -11,7 +11,9 @@ const links = [
   { href: '#visit', label: 'Visit us' },
 ]
 
-export default function Header() {
+/** `home` is false on the inner pages, where the section links point back to the home page. */
+export default function Header({ home = true }: { home?: boolean }) {
+  const base = home ? '' : '/'
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -42,10 +44,10 @@ export default function Header() {
   return (
     <header className={cn('fixed inset-x-0 top-0 z-50 transition-all', scrolled || open ? 'bg-cream/90 shadow-sm backdrop-blur-md' : 'bg-transparent')}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-20 md:px-6">
-        <Logo />
+        <Logo href={home ? '#top' : '/'} />
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-sm font-medium text-ink/80 transition hover:text-maroon">{l.label}</a>
+            <a key={l.href} href={base + l.href} className="inline-flex min-h-11 items-center text-sm font-medium text-ink/80 transition hover:text-maroon">{l.label}</a>
           ))}
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
@@ -69,7 +71,7 @@ export default function Header() {
           <ul className="space-y-1">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-lg py-3 font-display text-2xl text-maroon-deep">{l.label}</a>
+                <a href={base + l.href} onClick={() => setOpen(false)} className="block rounded-lg py-3 font-display text-2xl text-maroon-deep">{l.label}</a>
               </li>
             ))}
           </ul>

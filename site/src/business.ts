@@ -1,3 +1,5 @@
+import type { ServicePage } from './servicePages'
+
 /**
  * ─────────────────────────────────────────────────────────────
  *  SK JAIN & SONS — every business fact on the website lives here.
@@ -37,7 +39,7 @@ export const business = {
     landmark: 'Near Kulwant Kulcha Wala, near the Golden Temple',
     city: 'Amritsar',
     region: 'Punjab',
-    postalCode: '143006',
+    postalCode: '143001',
     country: 'IN',
   },
 
@@ -50,7 +52,7 @@ export const business = {
   landmarks: 'about 300 m from the Golden Temple (Sri Harmandir Sahib) and 200 m from Jallianwala Bagh',
   googleCategory: 'Designer Clothing Store',
   mapsUrl: 'https://www.google.com/maps/place/S+K+Jain+And+Sons/@31.6219758,74.878382,17z/data=!4m6!3m5!1s0x39197ca96a60faaf:0x84c3eb7360979b4f!8m2!3d31.6219758!4d74.878382!16s%2Fg%2F11cndjcp8s',
-  mapsQuery: 'S K Jain And Sons, Katra Ahluwalia, Amritsar 143006',
+  mapsQuery: 'S K Jain And Sons, Katra Ahluwalia, Amritsar 143001',
   reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJr_pgaql8GTkRT5uXYHPrw4Q',
   reviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJr_pgaql8GTkRT5uXYHPrw4Q',
 
@@ -202,7 +204,7 @@ export const allRanges = [...collections, ...materials]
 export const faqs = [
   {
     q: 'Where is S K Jain & Sons located?',
-    a: `Outside Jain Street, Jalebi Wala Chowk, Katra Ahluwalia, Bazar Bikaneria, Amritsar 143006 — near Kulwant Kulcha Wala, about 300 m from the Golden Temple and 200 m from Jallianwala Bagh.`,
+    a: `Outside Jain Street, Jalebi Wala Chowk, Katra Ahluwalia, Bazar Bikaneria, Amritsar 143001 — near Kulwant Kulcha Wala, about 300 m from the Golden Temple and 200 m from Jallianwala Bagh.`,
   },
   {
     q: 'What are your shop timings?',
@@ -353,4 +355,49 @@ export function structuredData() {
     inLanguage: 'en-IN',
   }
   return [store, faq, website]
+}
+
+/** schema.org data for an inner service page: the service, its breadcrumb and its own FAQs. */
+export function servicePageData(page: ServicePage) {
+  const url = `${business.siteUrl}/${page.slug}`
+  const provider = {
+    '@type': 'ClothingStore',
+    '@id': `${business.siteUrl}/#store`,
+    name: business.name,
+    url: business.siteUrl,
+    telephone: `+${business.googlePhone || business.phone}`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: business.address.street,
+      addressLocality: business.address.city,
+      addressRegion: business.address.region,
+      postalCode: business.address.postalCode,
+      addressCountry: business.address.country,
+    },
+  }
+  const service = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: page.h1,
+    serviceType: page.serviceType,
+    description: page.description,
+    url,
+    provider,
+    areaServed: { '@type': 'City', name: 'Amritsar' },
+  }
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${business.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: page.name, item: url },
+    ],
+  }
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
+  return [service, breadcrumb, faq]
 }

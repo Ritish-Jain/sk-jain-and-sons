@@ -3,8 +3,10 @@ import { test, expect } from './fixtures'
 const REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJr_pgaql8GTkRT5uXYHPrw4Q'
 
 /**
- * The review helper never posts anything itself: it starts a draft only from what the
- * customer ticks, copies it, and opens Google's own review form for them to post.
+ * The review helper never writes a review and never posts anything itself. Taps only
+ * suggest things to think about; the customer writes the words, and Google's own form
+ * is where they pick stars and post. Pre-written reviews break Google's fake-engagement
+ * policy, so these tests make sure no review text is ever filled in for the customer.
  */
 test.describe('Google review helper', () => {
   test.beforeEach(async ({ page, context }) => {
@@ -24,29 +26,28 @@ test.describe('Google review helper', () => {
   const opened = (page: import('@playwright/test').Page) =>
     page.evaluate(() => (window as unknown as { __opened: string[] }).__opened)
 
-  test('writes a review from what the customer ticked, then copies it and opens Google', async ({ page }) => {
+  test('taps suggest things to mention but never write the review', async ({ page }) => {
     const h = helper(page)
-    const write = h.getByRole('button', { name: 'Write my review' })
-    await h.getByRole('button', { name: 'English', exact: true }).click()
+    const box = h.getByLabel('Your review')
+    await expect(h.getByRole('list', { name: 'Things you could mention' })).toHaveCount(0)
 
     await h.getByRole('button', { name: 'Phulkari Suits & Dupattas' }).click()
     await h.getByRole('button', { name: 'Fair prices' }).click()
     await expect(h.getByRole('button', { name: 'Fair prices' })).toHaveAttribute('aria-pressed', 'true')
-    await write.click()
 
-    const box = h.getByLabel(/Your review/)
-    const draft = await box.inputValue()
-    expect(draft).toContain('phulkari suits & dupattas')
-    expect(draft).toContain('S K Jain & Sons')
-    expect(draft).toMatch(/prices are fair|good value for money/)
-    // nothing the customer didn't pick
-    expect(draft).not.toMatch(/staff|wholesale|variety|quick|Golden Temple|11:30/i)
+    const ideas = h.getByRole('list', { name: 'Things you could mention' })
+    await expect(ideas).toContainText('phulkari suits & dupattas')
+    await expect(ideas).toContainText('price')
+    // every suggestion is a question, not a sentence to copy
+    for (const li of await ideas.getByRole('listitem').allTextContents()) expect(li.trim()).toMatch(/\?$/)
+    await expect(box).toHaveValue('')
+    await expect(h.getByRole('button', { name: /Write my review|Write it differently/ })).toHaveCount(0)
+  })
 
-    // the button now offers another wording, and the customer can still edit freely
-    await expect(h.getByRole('button', { name: 'Write it differently' })).toBeVisible()
-    await box.fill('Bought a red phulkari for my sister. Fair prices.')
+  test('copies what the customer wrote and opens Google', async ({ page }) => {
+    const h = helper(page)
+    await h.getByLabel('Your review').fill('Bought a red phulkari for my sister. Fair prices.')
     await h.getByRole('button', { name: /Copy & post on Google/ }).click()
-
     expect(await opened(page)).toEqual([REVIEW_URL])
     await expect(h.getByRole('status')).toContainText('Copied')
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Bought a red phulkari for my sister. Fair prices.')
@@ -62,16 +63,12 @@ test.describe('Google review helper', () => {
     await expect(h.getByRole('radio')).toHaveCount(0)
   })
 
-  test('unticking a choice removes it from the next draft', async ({ page }) => {
+  test('unticking a choice removes its suggestion', async ({ page }) => {
     const h = helper(page)
-    await h.getByRole('button', { name: 'English', exact: true }).click()
-    await h.getByRole('button', { name: 'Kurtis' }).click()
     await h.getByRole('button', { name: 'Quick service' }).click()
+    await expect(h.getByRole('list', { name: 'Things you could mention' })).toContainText('How long')
     await h.getByRole('button', { name: 'Quick service' }).click()
-    await h.getByRole('button', { name: 'Write my review' }).click()
-    const draft = await h.getByLabel(/Your review/).inputValue()
-    expect(draft).toMatch(/kurtis/)
-    expect(draft).not.toMatch(/quick|fast|packed/)
+    await expect(h.getByRole('list', { name: 'Things you could mention' })).toHaveCount(0)
   })
 
   test('quick taps in a row are all kept', async ({ page }) => {
@@ -82,29 +79,6 @@ test.describe('Google review helper', () => {
     })
     for (const t of ['Kurtis', 'Dupattas', 'Fair prices'])
       await expect(h.getByRole('button', { name: t, exact: true })).toHaveAttribute('aria-pressed', 'true')
-  })
-
-  test('with nothing tapped it still writes a short review', async ({ page }) => {
-    const h = helper(page)
-    await h.getByRole('button', { name: 'Write my review' }).click()
-    const draft = await h.getByLabel(/Your review/).inputValue()
-    expect(draft.length).toBeGreaterThan(40)
-    await expect(h.getByRole('button', { name: 'Write it differently' })).toBeVisible()
-  })
-
-  test('writes in Hinglish or Punjabi mix, in English letters', async ({ page }) => {
-    const h = helper(page)
-    await h.getByRole('button', { name: 'Fair prices' }).click()
-    await h.getByRole('button', { name: 'Hinglish' }).click()
-    await h.getByRole('button', { name: 'Write my review' }).click()
-    const box = h.getByLabel(/Your review/)
-    expect(await box.inputValue()).toMatch(/rates bhi bilkul sahi hain|price reasonable hai/i)
-
-    await h.getByRole('button', { name: 'Punjabi mix' }).click()
-    await h.getByRole('button', { name: 'Write it differently' }).click()
-    const pa = await box.inputValue()
-    expect(pa).toMatch(/rate vi bilkul theek ne|paise vasool/i)
-    expect(pa).toMatch(/^[\x20-\x7E]+$/) // only English letters, numbers and punctuation
   })
 })
 
@@ -120,23 +94,26 @@ test.describe('/auto-review link', () => {
     })
   })
 
-  test('opens with a review already written, ready to copy to Google', async ({ page }) => {
+  test('opens with an empty review box, and copies what the customer writes', async ({ page }) => {
     await page.goto('/auto-review')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Thank you for shopping with S K Jain & Sons!')
-    const box = page.getByLabel(/Your review/)
-    await expect(box).not.toHaveValue('')
-    const draft = await box.inputValue()
+    const box = page.getByLabel('Your review')
+    await expect(box).toHaveValue('')
+    await page.waitForTimeout(300) // after hydration it must still be empty
+    await expect(box).toHaveValue('')
 
+    await box.fill('Got two kurtis, very helpful staff.')
     await page.getByRole('button', { name: /Copy & post on Google/ }).click()
     expect(await page.evaluate(() => (window as unknown as { __opened: string[] }).__opened)).toEqual([REVIEW_URL])
     await expect(page.getByRole('status')).toContainText('Copied')
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(draft)
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Got two kurtis, very helpful staff.')
   })
 
   test('is kept out of search results and links back to the main site', async ({ page }) => {
     const res = await page.goto('/auto-review')
     expect(res?.status()).toBe(200)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /own words/)
     await expect(page).toHaveTitle('Review S K Jain & Sons on Google')
     await page.getByRole('link', { name: 'Visit our website' }).click()
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Amritsari ethnic wear')

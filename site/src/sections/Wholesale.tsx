@@ -58,8 +58,9 @@ export default function Wholesale() {
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
           <WhatsAppButton label="Send a wholesale enquiry" message="Hello S K Jain & Sons, I'd like to place a wholesale enquiry. My shop / city: " />
+          <a href="/wholesale" className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-gold hover:underline">What you can buy wholesale →</a>
         </div>
       </div>
     </section>

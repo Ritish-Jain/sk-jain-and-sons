@@ -24,8 +24,13 @@ function RangeCard({ c, i }: { c: Range; i: number }) {
               <li key={i} className="rounded-full bg-sand px-2.5 py-1 text-xs text-ink/80">{i}</li>
             ))}
           </ul>
+          {c.slug === 'phulkari' && (
+            <a href="/phulkari" className="mt-auto inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-maroon hover:underline sm:pt-3">
+              More about phulkari <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          )}
           {link && (
-            <a href={link} target="_blank" rel="noopener" className="mt-auto inline-flex min-h-11 items-center gap-1 text-sm sm:pt-3 font-semibold text-rani hover:underline">
+            <a href={link} target="_blank" rel="noopener" className={`${c.slug === 'phulkari' ? '' : 'mt-auto '}inline-flex min-h-11 items-center gap-1 text-sm sm:pt-3 font-semibold text-rani hover:underline`}>
               Ask on WhatsApp <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           )}
@@ -57,11 +62,16 @@ export default function Collections() {
           <h3 className="flex items-center gap-3 font-display text-2xl font-semibold text-maroon">
             <span className="size-2.5 rotate-45 bg-gold" aria-hidden="true" /> Laces &amp; embroidery material
           </h3>
+          <div className="flex flex-wrap gap-x-6">
+          <a href="/laces-and-zari" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-maroon hover:underline">
+            Laces, zari &amp; threads in detail <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
           {business.social.instagram && (
             <a href={business.social.instagram} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-rani hover:underline">
               <InstagramIcon className="size-4" /> See latest stock on @swag_nal_style
             </a>
           )}
+          </div>
         </div>
         <FadeContent stagger={0.08} duration={700} className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {materials.map((c, i) => <RangeCard key={c.slug} c={c} i={i + collections.length} />)}
