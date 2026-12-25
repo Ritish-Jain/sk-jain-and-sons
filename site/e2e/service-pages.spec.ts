@@ -42,7 +42,7 @@ test.describe('service pages', () => {
         const by = (t: string) => data.find((d) => d['@type'] === t)
         expect(by('Service').url).toBe(`${SITE}${p.path}`)
         expect(by('Service').provider).toMatchObject({ '@id': `${SITE}/#store`, name: 'S K Jain & Sons' })
-        expect(by('Service').provider.address.postalCode).toBe('143006')
+        expect(by('Service').provider.address.postalCode).toBe('143001')
         expect(by('BreadcrumbList').itemListElement.map((i: { item: string }) => i.item)).toEqual([`${SITE}/`, `${SITE}${p.path}`])
         for (const q of by('FAQPage').mainEntity) await expect(page.getByText(q.name, { exact: true })).toBeAttached()
         // the home page's store and FAQ blocks are not repeated here

@@ -39,7 +39,7 @@ export const business = {
     landmark: 'Near Kulwant Kulcha Wala, near the Golden Temple',
     city: 'Amritsar',
     region: 'Punjab',
-    postalCode: '143006',
+    postalCode: '143001',
     country: 'IN',
   },
 
@@ -52,7 +52,7 @@ export const business = {
   landmarks: 'about 300 m from the Golden Temple (Sri Harmandir Sahib) and 200 m from Jallianwala Bagh',
   googleCategory: 'Designer Clothing Store',
   mapsUrl: 'https://www.google.com/maps/place/S+K+Jain+And+Sons/@31.6219758,74.878382,17z/data=!4m6!3m5!1s0x39197ca96a60faaf:0x84c3eb7360979b4f!8m2!3d31.6219758!4d74.878382!16s%2Fg%2F11cndjcp8s',
-  mapsQuery: 'S K Jain And Sons, Katra Ahluwalia, Amritsar 143006',
+  mapsQuery: 'S K Jain And Sons, Katra Ahluwalia, Amritsar 143001',
   reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJr_pgaql8GTkRT5uXYHPrw4Q',
   reviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJr_pgaql8GTkRT5uXYHPrw4Q',
 
@@ -204,7 +204,7 @@ export const allRanges = [...collections, ...materials]
 export const faqs = [
   {
     q: 'Where is S K Jain & Sons located?',
-    a: `Outside Jain Street, Jalebi Wala Chowk, Katra Ahluwalia, Bazar Bikaneria, Amritsar 143006 — near Kulwant Kulcha Wala, about 300 m from the Golden Temple and 200 m from Jallianwala Bagh.`,
+    a: `Outside Jain Street, Jalebi Wala Chowk, Katra Ahluwalia, Bazar Bikaneria, Amritsar 143001 — near Kulwant Kulcha Wala, about 300 m from the Golden Temple and 200 m from Jallianwala Bagh.`,
   },
   {
     q: 'What are your shop timings?',

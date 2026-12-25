@@ -24,7 +24,7 @@ test.describe('SEO', () => {
     const store = data.find((d) => d['@type'] === 'ClothingStore')
     expect(store.name).toBe('S K Jain & Sons')
     expect(store.telephone).toBe(`+${CALL_2}`) // phone on the Google Business Profile
-    expect(store.address.postalCode).toBe('143006')
+    expect(store.address.postalCode).toBe('143001')
     expect(store.geo).toMatchObject({ latitude: 31.6219758, longitude: 74.878382 })
     expect(store.openingHoursSpecification[0].dayOfWeek).toHaveLength(7)
     expect(store.openingHoursSpecification[0]).toMatchObject({ opens: '05:30', closes: '23:30' })

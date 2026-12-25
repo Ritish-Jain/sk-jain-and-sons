@@ -184,5 +184,5 @@ See [`site/README.md`](site/README.md) for instructions written for the shop: ch
 ---
 
 <div align="center">
-<sub>S K Jain &amp; Sons · Outside Jain Street, Jalebi Wala Chowk, Katra Ahluwalia, Bazar Bikaneria, Amritsar 143006 · Open every day 5:30 AM – 11:30 PM · Call 098883 55910 · WhatsApp 098150 88002</sub>
+<sub>S K Jain &amp; Sons · Outside Jain Street, Jalebi Wala Chowk, Katra Ahluwalia, Bazar Bikaneria, Amritsar 143001 · Open every day 5:30 AM – 11:30 PM · Call 098883 55910 · WhatsApp 098150 88002</sub>
 </div>
